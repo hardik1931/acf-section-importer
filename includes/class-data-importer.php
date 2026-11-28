@@ -595,6 +595,7 @@ class Data_Importer {
 		}
 		if ( in_array( $type, array( 'repeater', 'flexible_content', 'gallery', 'group', 'link', 'relationship' ), true ) && ! is_array( $v ) ) {
 			// Raw empty repeaters/galleries load as false / "" / 0.
+			/* translators: %d: number of repeater rows. */
 			return is_numeric( $v ) && (int) $v > 0 && 'repeater' === $type ? sprintf( _n( '%d row', '%d rows', (int) $v, 'flexifill-for-acf' ), (int) $v ) : '—';
 		}
 		if ( 'true_false' === $type || is_bool( $v ) ) {
@@ -610,8 +611,8 @@ class Data_Importer {
 			}
 			if ( wp_is_numeric_array( $v ) ) {
 				if ( isset( $v[0] ) && is_array( $v[0] ) ) {
-					/* translators: %d: rows */
 					$first = array_map( 'wp_strip_all_tags', array_filter( array_map( array( $this, 'scalar_or_empty' ), $v[0] ) ) );
+					/* translators: %d: number of rows. */
 					return sprintf( _n( '%d row', '%d rows', count( $v ), 'flexifill-for-acf' ), count( $v ) ) . ( $first ? ': ' . $this->truncate( implode( ' / ', $first ), 60 ) . ( count( $v ) > 1 ? ' …' : '' ) : '' );
 				}
 				return $this->truncate( implode( ', ', array_map( array( $this, 'scalar_or_empty' ), $v ) ), 120 );
