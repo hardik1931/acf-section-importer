@@ -193,4 +193,4 @@ acf-section-importer/
 └── assets/css/admin.css, assets/js/admin.js   UI with no external libraries
 ```
 
-See `TESTING.md` for the test checklist.
+See [`docs/TESTING.md`](docs/TESTING.md) for the test checklist.

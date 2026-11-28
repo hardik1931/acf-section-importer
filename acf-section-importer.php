@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       ACF Section Importer
- * Plugin URI:        https://example.com/acf-section-importer
+ * Plugin URI:        https://github.com/hardik1931/acf-section-importer
  * Description:       Import section content (data JSON) into ACF Flexible Content rows, and import layout definitions (layout JSON) into Flexible Content fields — with preview, backups and one-click revert.
  * Version:           1.0.0
  * Requires at least: 5.8
