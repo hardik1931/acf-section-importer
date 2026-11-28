@@ -190,19 +190,19 @@ class History {
 	public static function revert( $id, $force = false ) {
 		$entry = self::get( $id );
 		if ( ! $entry ) {
-			return new \WP_Error( 'acfsi_missing', __( 'History entry not found.', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_missing', __( 'History entry not found.', 'flexifill-for-acf' ) );
 		}
 		if ( 'applied' !== $entry['status'] ) {
-			return new \WP_Error( 'acfsi_done', __( 'This import was already reverted.', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_done', __( 'This import was already reverted.', 'flexifill-for-acf' ) );
 		}
 		if ( 'layout' === $entry['type'] ) {
 			if ( ! current_user_can( Plugin::admin_cap() ) ) {
-				return new \WP_Error( 'acfsi_cap', __( 'You are not allowed to revert layout imports.', 'acf-section-importer' ) );
+				return new \WP_Error( 'acfsi_cap', __( 'You are not allowed to revert layout imports.', 'flexifill-for-acf' ) );
 			}
 			$res = Layout_Importer::revert( $entry['backup'] );
 		} else {
 			if ( ! current_user_can( 'edit_post', (int) $entry['object_id'] ) ) {
-				return new \WP_Error( 'acfsi_cap', __( 'You are not allowed to edit this post.', 'acf-section-importer' ) );
+				return new \WP_Error( 'acfsi_cap', __( 'You are not allowed to edit this post.', 'flexifill-for-acf' ) );
 			}
 			$res = Data_Importer::revert( (int) $entry['object_id'], $entry['backup'], $entry['after_hash'], $force );
 		}

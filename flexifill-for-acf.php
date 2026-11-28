@@ -1,15 +1,16 @@
 <?php
 /**
- * Plugin Name:       ACF Section Importer
+ * Plugin Name:       FlexiFill for ACF
  * Plugin URI:        https://github.com/hardik1931/acf-section-importer
  * Description:       Import section content (data JSON) into ACF Flexible Content rows, and import layout definitions (layout JSON) into Flexible Content fields — with preview, backups and one-click revert.
  * Version:           1.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            ACF Section Importer
+ * Author:            Hardik Galiya
+ * Author URI:        https://profiles.wordpress.org/hardik2104/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       acf-section-importer
+ * Text Domain:       flexifill-for-acf
  *
  * @package ACFSI
  */

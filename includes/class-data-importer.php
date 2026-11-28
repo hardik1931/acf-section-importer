@@ -65,17 +65,17 @@ class Data_Importer {
 		);
 		$json = trim( (string) $json );
 		if ( '' === $json ) {
-			$out['errors'][] = __( 'No JSON provided. Upload a .json file or paste JSON.', 'acf-section-importer' );
+			$out['errors'][] = __( 'No JSON provided. Upload a .json file or paste JSON.', 'flexifill-for-acf' );
 			return $out;
 		}
 		$data = json_decode( $json, true );
 		if ( JSON_ERROR_NONE !== json_last_error() ) {
 			/* translators: %s: JSON parser error */
-			$out['errors'][] = sprintf( __( 'Invalid JSON: %s', 'acf-section-importer' ), json_last_error_msg() );
+			$out['errors'][] = sprintf( __( 'Invalid JSON: %s', 'flexifill-for-acf' ), json_last_error_msg() );
 			return $out;
 		}
 		if ( ! is_array( $data ) ) {
-			$out['errors'][] = __( 'Wrong format: the JSON must be an object.', 'acf-section-importer' );
+			$out['errors'][] = __( 'Wrong format: the JSON must be an object.', 'flexifill-for-acf' );
 			return $out;
 		}
 
@@ -84,27 +84,27 @@ class Data_Importer {
 			$label = count( $docs ) > 1 ? sprintf( 'Document %d: ', $d + 1 ) : '';
 			if ( ! is_array( $doc ) || ! isset( $doc['format'] ) || self::FORMAT !== $doc['format'] ) {
 				/* translators: %s: format name */
-				$out['errors'][] = $label . sprintf( __( 'Wrong format: "format" must be "%s".', 'acf-section-importer' ), self::FORMAT );
+				$out['errors'][] = $label . sprintf( __( 'Wrong format: "format" must be "%s".', 'flexifill-for-acf' ), self::FORMAT );
 				continue;
 			}
 			if ( ! isset( $doc['version'] ) || (int) $doc['version'] !== self::VERSION ) {
-				$out['errors'][] = $label . __( 'Unsupported version: "version" must be 1.', 'acf-section-importer' );
+				$out['errors'][] = $label . __( 'Unsupported version: "version" must be 1.', 'flexifill-for-acf' );
 				continue;
 			}
 			if ( empty( $doc['sections'] ) || ! is_array( $doc['sections'] ) || ! wp_is_numeric_array( $doc['sections'] ) ) {
-				$out['errors'][] = $label . __( 'Wrong format: "sections" must be a non-empty array.', 'acf-section-importer' );
+				$out['errors'][] = $label . __( 'Wrong format: "sections" must be a non-empty array.', 'flexifill-for-acf' );
 				continue;
 			}
 			foreach ( $doc['sections'] as $i => $section ) {
 				$n = $i + 1;
 				if ( ! is_array( $section ) || empty( $section['layout'] ) || ! is_string( $section['layout'] ) ) {
 					/* translators: %d: section number */
-					$out['errors'][] = $label . sprintf( __( 'Section %d: missing "layout" (string).', 'acf-section-importer' ), $n );
+					$out['errors'][] = $label . sprintf( __( 'Section %d: missing "layout" (string).', 'flexifill-for-acf' ), $n );
 					continue;
 				}
 				if ( ! isset( $section['fields'] ) || ! is_array( $section['fields'] ) || ( $section['fields'] && wp_is_numeric_array( $section['fields'] ) ) ) {
 					/* translators: %d: section number */
-					$out['errors'][] = $label . sprintf( __( 'Section %d: "fields" must be an object of field_name: value.', 'acf-section-importer' ), $n );
+					$out['errors'][] = $label . sprintf( __( 'Section %d: "fields" must be an object of field_name: value.', 'flexifill-for-acf' ), $n );
 					continue;
 				}
 				$out['sections'][] = array(
@@ -119,7 +119,7 @@ class Data_Importer {
 			foreach ( $out['sections'] as $i => $s ) {
 				if ( ! in_array( $s['layout'], $known, true ) ) {
 					/* translators: 1: section number 2: layout name */
-					$out['errors'][] = sprintf( __( 'Section %1$d: unknown layout "%2$s" — no Flexible Content field has this layout.', 'acf-section-importer' ), $i + 1, $s['layout'] );
+					$out['errors'][] = sprintf( __( 'Section %1$d: unknown layout "%2$s" — no Flexible Content field has this layout.', 'flexifill-for-acf' ), $i + 1, $s['layout'] );
 				}
 			}
 		}
@@ -223,7 +223,7 @@ class Data_Importer {
 			if ( ! $layout ) {
 				$res['action'] = 'error';
 				/* translators: 1: layout 2: field label */
-				$msg       = sprintf( __( 'Layout "%1$s" does not exist in "%2$s".', 'acf-section-importer' ), $section['layout'], $this->fc['label'] );
+				$msg       = sprintf( __( 'Layout "%1$s" does not exist in "%2$s".', 'flexifill-for-acf' ), $section['layout'], $this->fc['label'] );
 				$errors[]  = sprintf( 'Section %d: %s', $i + 1, $msg );
 				$res['warnings'][] = $msg;
 				$results[] = $res;
@@ -234,21 +234,21 @@ class Data_Importer {
 				$r = (int) $m['row'];
 				if ( ! isset( $rows[ $r ] ) ) {
 					/* translators: %d: section number */
-					$errors[] = sprintf( __( 'Section %d: the selected row does not exist.', 'acf-section-importer' ), $i + 1 );
+					$errors[] = sprintf( __( 'Section %d: the selected row does not exist.', 'flexifill-for-acf' ), $i + 1 );
 					$res['action'] = 'error';
 					$results[]     = $res;
 					continue;
 				}
 				if ( ( isset( $rows[ $r ]['acf_fc_layout'] ) ? $rows[ $r ]['acf_fc_layout'] : '' ) !== $section['layout'] ) {
 					/* translators: 1: section 2: row position */
-					$errors[] = sprintf( __( 'Section %1$d: row #%2$d uses a different layout.', 'acf-section-importer' ), $i + 1, $r + 1 );
+					$errors[] = sprintf( __( 'Section %1$d: row #%2$d uses a different layout.', 'flexifill-for-acf' ), $i + 1, $r + 1 );
 					$res['action'] = 'error';
 					$results[]     = $res;
 					continue;
 				}
 				if ( isset( $targets[ $r ] ) ) {
 					/* translators: 1: section 2: row 3: other section */
-					$errors[] = sprintf( __( 'Section %1$d: row #%2$d is already targeted by section %3$d.', 'acf-section-importer' ), $i + 1, $r + 1, $targets[ $r ] + 1 );
+					$errors[] = sprintf( __( 'Section %1$d: row #%2$d is already targeted by section %3$d.', 'flexifill-for-acf' ), $i + 1, $r + 1, $targets[ $r ] + 1 );
 					$res['action'] = 'error';
 					$results[]     = $res;
 					continue;
@@ -356,9 +356,9 @@ class Data_Importer {
 
 			if ( ! isset( $index[ $name ] ) ) {
 				$item['status']    = 'unknown';
-				$item['note']      = __( 'Unknown field name — skipped', 'acf-section-importer' );
+				$item['note']      = __( 'Unknown field name — skipped', 'flexifill-for-acf' );
 				/* translators: %s: field name */
-				$res['warnings'][] = sprintf( __( 'Unknown field "%s" — skipped.', 'acf-section-importer' ), $name );
+				$res['warnings'][] = sprintf( __( 'Unknown field "%s" — skipped.', 'flexifill-for-acf' ), $name );
 				$res['skipped'][]  = $name . ' (unknown)';
 				$res['fields'][]   = $item;
 				continue;
@@ -392,7 +392,7 @@ class Data_Importer {
 
 			if ( 'fill-empty' === $this->mode && ! self::is_empty( $current ) ) {
 				$item['status']   = 'skip-filled';
-				$item['note']     = trim( __( 'Has a value — kept (Fill only empty fields)', 'acf-section-importer' ) . ' ' . $item['note'] );
+				$item['note']     = trim( __( 'Has a value — kept (Fill only empty fields)', 'flexifill-for-acf' ) . ' ' . $item['note'] );
 				$res['skipped'][] = $name . ' (not empty)';
 				$res['fields'][]  = $item;
 				continue;
@@ -425,14 +425,14 @@ class Data_Importer {
 	public static function run( $post_id, $fc_key, array $sections, array $mapping, $mode, $dry ) {
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			return new \WP_Error( 'acfsi_post', __( 'Post not found.', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_post', __( 'Post not found.', 'flexifill-for-acf' ) );
 		}
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
-			return new \WP_Error( 'acfsi_cap', __( 'You are not allowed to edit this post.', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_cap', __( 'You are not allowed to edit this post.', 'flexifill-for-acf' ) );
 		}
 		$fc = Schema::get_flexible_field( $fc_key );
 		if ( ! $fc ) {
-			return new \WP_Error( 'acfsi_fc', __( 'Flexible Content field not found.', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_fc', __( 'Flexible Content field not found.', 'flexifill-for-acf' ) );
 		}
 
 		$engine = new self( $post->ID, $fc, $mode, $dry );
@@ -458,7 +458,7 @@ class Data_Importer {
 			return $report;
 		}
 		if ( ! $plan['counts']['rows'] ) {
-			$report['errors'][] = __( 'Nothing selected to import.', 'acf-section-importer' );
+			$report['errors'][] = __( 'Nothing selected to import.', 'flexifill-for-acf' );
 			return $report;
 		}
 
@@ -517,14 +517,14 @@ class Data_Importer {
 	public static function revert( $post_id, $backup, $after_hash, $force ) {
 		$fc = Schema::get_flexible_field( isset( $backup['fc_key'] ) ? $backup['fc_key'] : '' );
 		if ( ! $fc ) {
-			return new \WP_Error( 'acfsi_fc', __( 'The Flexible Content field no longer exists.', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_fc', __( 'The Flexible Content field no longer exists.', 'flexifill-for-acf' ) );
 		}
 		if ( ! $force && $after_hash && self::hash( Schema::raw_rows( $post_id, $fc ) ) !== $after_hash ) {
-			return new \WP_Error( 'acfsi_changed', __( 'This field was edited after the import. Reverting will also undo those later edits. Revert anyway?', 'acf-section-importer' ) );
+			return new \WP_Error( 'acfsi_changed', __( 'This field was edited after the import. Reverting will also undo those later edits. Revert anyway?', 'flexifill-for-acf' ) );
 		}
 		update_field( $fc['key'], isset( $backup['rows'] ) ? (array) $backup['rows'] : array(), $post_id );
 		/* translators: 1: field label 2: post id */
-		return sprintf( __( '"%1$s" on post #%2$d was restored to its state before the import. Media downloaded by the import stays in the Media Library.', 'acf-section-importer' ), $fc['label'], $post_id );
+		return sprintf( __( '"%1$s" on post #%2$d was restored to its state before the import. Media downloaded by the import stays in the Media Library.', 'flexifill-for-acf' ), $fc['label'], $post_id );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -595,10 +595,10 @@ class Data_Importer {
 		}
 		if ( in_array( $type, array( 'repeater', 'flexible_content', 'gallery', 'group', 'link', 'relationship' ), true ) && ! is_array( $v ) ) {
 			// Raw empty repeaters/galleries load as false / "" / 0.
-			return is_numeric( $v ) && (int) $v > 0 && 'repeater' === $type ? sprintf( _n( '%d row', '%d rows', (int) $v, 'acf-section-importer' ), (int) $v ) : '—';
+			return is_numeric( $v ) && (int) $v > 0 && 'repeater' === $type ? sprintf( _n( '%d row', '%d rows', (int) $v, 'flexifill-for-acf' ), (int) $v ) : '—';
 		}
 		if ( 'true_false' === $type || is_bool( $v ) ) {
-			return filter_var( $v, FILTER_VALIDATE_BOOLEAN ) ? __( 'Yes', 'acf-section-importer' ) : __( 'No', 'acf-section-importer' );
+			return filter_var( $v, FILTER_VALIDATE_BOOLEAN ) ? __( 'Yes', 'flexifill-for-acf' ) : __( 'No', 'flexifill-for-acf' );
 		}
 		if ( in_array( $type, array( 'image', 'file' ), true ) && is_numeric( $v ) ) {
 			$file = get_attached_file( (int) $v );
@@ -612,7 +612,7 @@ class Data_Importer {
 				if ( isset( $v[0] ) && is_array( $v[0] ) ) {
 					/* translators: %d: rows */
 					$first = array_map( 'wp_strip_all_tags', array_filter( array_map( array( $this, 'scalar_or_empty' ), $v[0] ) ) );
-					return sprintf( _n( '%d row', '%d rows', count( $v ), 'acf-section-importer' ), count( $v ) ) . ( $first ? ': ' . $this->truncate( implode( ' / ', $first ), 60 ) . ( count( $v ) > 1 ? ' …' : '' ) : '' );
+					return sprintf( _n( '%d row', '%d rows', count( $v ), 'flexifill-for-acf' ), count( $v ) ) . ( $first ? ': ' . $this->truncate( implode( ' / ', $first ), 60 ) . ( count( $v ) > 1 ? ' …' : '' ) : '' );
 				}
 				return $this->truncate( implode( ', ', array_map( array( $this, 'scalar_or_empty' ), $v ) ), 120 );
 			}

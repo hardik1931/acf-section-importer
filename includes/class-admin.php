@@ -43,8 +43,8 @@ class Admin {
 		$admin = Plugin::admin_cap();
 
 		$this->hooks[] = add_menu_page(
-			__( 'Section Importer', 'acf-section-importer' ),
-			__( 'Section Importer', 'acf-section-importer' ),
+			__( 'Section Importer', 'flexifill-for-acf' ),
+			__( 'Section Importer', 'flexifill-for-acf' ),
 			$data,
 			self::SLUG,
 			array( $this, 'page_import' ),
@@ -52,15 +52,15 @@ class Admin {
 			81
 		);
 		$pages = array(
-			array( self::SLUG, __( 'Import Data', 'acf-section-importer' ), $data, 'page_import' ),
-			array( self::SLUG . '-layout', __( 'Import Layout', 'acf-section-importer' ), $admin, 'page_layout' ),
-			array( self::SLUG . '-bulk', __( 'Bulk Apply', 'acf-section-importer' ), $data, 'page_bulk' ),
-			array( self::SLUG . '-tools', __( 'Tools', 'acf-section-importer' ), $data, 'page_tools' ),
-			array( self::SLUG . '-history', __( 'Import History', 'acf-section-importer' ), $data, 'page_history' ),
-			array( self::SLUG . '-settings', __( 'Settings', 'acf-section-importer' ), $admin, 'page_settings' ),
+			array( self::SLUG, __( 'Import Data', 'flexifill-for-acf' ), $data, 'page_import' ),
+			array( self::SLUG . '-layout', __( 'Import Layout', 'flexifill-for-acf' ), $admin, 'page_layout' ),
+			array( self::SLUG . '-bulk', __( 'Bulk Apply', 'flexifill-for-acf' ), $data, 'page_bulk' ),
+			array( self::SLUG . '-tools', __( 'Tools', 'flexifill-for-acf' ), $data, 'page_tools' ),
+			array( self::SLUG . '-history', __( 'Import History', 'flexifill-for-acf' ), $data, 'page_history' ),
+			array( self::SLUG . '-settings', __( 'Settings', 'flexifill-for-acf' ), $admin, 'page_settings' ),
 		);
 		foreach ( $pages as $p ) {
-			$this->hooks[] = add_submenu_page( self::SLUG, $p[1] . ' ‹ ' . __( 'Section Importer', 'acf-section-importer' ), $p[1], $p[2], $p[0], array( $this, $p[3] ) );
+			$this->hooks[] = add_submenu_page( self::SLUG, $p[1] . ' ‹ ' . __( 'Section Importer', 'flexifill-for-acf' ), $p[1], $p[2], $p[0], array( $this, $p[3] ) );
 		}
 	}
 
@@ -108,7 +108,7 @@ class Admin {
 	 * @return array
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Import', 'acf-section-importer' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Import', 'flexifill-for-acf' ) . '</a>' );
 		return $links;
 	}
 
@@ -130,22 +130,22 @@ class Admin {
 
 	/** Import Data wizard. */
 	public function page_import() {
-		$this->render( 'import', __( 'Import Data', 'acf-section-importer' ), __( 'Fill content from a data JSON file into the Flexible Content sections of a page or post.', 'acf-section-importer' ) );
+		$this->render( 'import', __( 'Import Data', 'flexifill-for-acf' ), __( 'Fill content from a data JSON file into the Flexible Content sections of a page or post.', 'flexifill-for-acf' ) );
 	}
 
 	/** Import Layout. */
 	public function page_layout() {
-		$this->render( 'layout', __( 'Import Layout', 'acf-section-importer' ), __( 'Add layout definitions (fields) from a layout JSON to a Flexible Content field. Duplicates are detected and every change is shown before saving.', 'acf-section-importer' ) );
+		$this->render( 'layout', __( 'Import Layout', 'flexifill-for-acf' ), __( 'Add layout definitions (fields) from a layout JSON to a Flexible Content field. Duplicates are detected and every change is shown before saving.', 'flexifill-for-acf' ) );
 	}
 
 	/** Bulk Apply. */
 	public function page_bulk() {
-		$this->render( 'bulk', __( 'Bulk Apply', 'acf-section-importer' ), __( 'Import the same data JSON into many pages at once. Sections are matched automatically by layout.', 'acf-section-importer' ) );
+		$this->render( 'bulk', __( 'Bulk Apply', 'flexifill-for-acf' ), __( 'Import the same data JSON into many pages at once. Sections are matched automatically by layout.', 'flexifill-for-acf' ) );
 	}
 
 	/** Tools. */
 	public function page_tools() {
-		$this->render( 'tools', __( 'Tools', 'acf-section-importer' ), __( 'Generate sample JSON from your real field groups, validate JSON against a layout and export layout definitions.', 'acf-section-importer' ) );
+		$this->render( 'tools', __( 'Tools', 'flexifill-for-acf' ), __( 'Generate sample JSON from your real field groups, validate JSON against a layout and export layout definitions.', 'flexifill-for-acf' ) );
 	}
 
 	/** History. */
@@ -158,8 +158,8 @@ class Admin {
 		$list = History::query( $paged, $per, $type );
 		$this->render(
 			'history',
-			__( 'Import History', 'acf-section-importer' ),
-			__( 'Every import is backed up. Revert restores the field exactly as it was before that import.', 'acf-section-importer' ),
+			__( 'Import History', 'flexifill-for-acf' ),
+			__( 'Every import is backed up. Revert restores the field exactly as it was before that import.', 'flexifill-for-acf' ),
 			array(
 				'items' => $list['items'],
 				'total' => $list['total'],
@@ -172,7 +172,7 @@ class Admin {
 
 	/** Settings. */
 	public function page_settings() {
-		$this->render( 'settings', __( 'Settings', 'acf-section-importer' ), '' );
+		$this->render( 'settings', __( 'Settings', 'flexifill-for-acf' ), '' );
 	}
 
 	/**

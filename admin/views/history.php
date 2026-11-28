@@ -19,31 +19,31 @@ $acfsi_pages = (int) ceil( $total / $per );
 	<section class="acfsi-card acfsi-card-flush">
 		<div class="acfsi-table-head">
 			<div class="acfsi-filter">
-				<a href="<?php echo esc_url( $acfsi_base ); ?>" class="<?php echo '' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'All', 'acf-section-importer' ); ?></a>
-				<a href="<?php echo esc_url( add_query_arg( 'type', 'data', $acfsi_base ) ); ?>" class="<?php echo 'data' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Data imports', 'acf-section-importer' ); ?></a>
-				<a href="<?php echo esc_url( add_query_arg( 'type', 'layout', $acfsi_base ) ); ?>" class="<?php echo 'layout' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Layout imports', 'acf-section-importer' ); ?></a>
+				<a href="<?php echo esc_url( $acfsi_base ); ?>" class="<?php echo '' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'All', 'flexifill-for-acf' ); ?></a>
+				<a href="<?php echo esc_url( add_query_arg( 'type', 'data', $acfsi_base ) ); ?>" class="<?php echo 'data' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Data imports', 'flexifill-for-acf' ); ?></a>
+				<a href="<?php echo esc_url( add_query_arg( 'type', 'layout', $acfsi_base ) ); ?>" class="<?php echo 'layout' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Layout imports', 'flexifill-for-acf' ); ?></a>
 			</div>
 			<?php /* translators: %d: count */ ?>
-			<span class="acfsi-muted"><?php echo esc_html( sprintf( _n( '%d import', '%d imports', $total, 'acf-section-importer' ), $total ) ); ?></span>
+			<span class="acfsi-muted"><?php echo esc_html( sprintf( _n( '%d import', '%d imports', $total, 'flexifill-for-acf' ), $total ) ); ?></span>
 		</div>
 
 		<?php if ( ! $items ) : ?>
 			<div class="acfsi-empty">
 				<span class="dashicons dashicons-backup" aria-hidden="true"></span>
-				<p><?php esc_html_e( 'No imports yet. Every import you run is listed here with a one-click Revert.', 'acf-section-importer' ); ?></p>
+				<p><?php esc_html_e( 'No imports yet. Every import you run is listed here with a one-click Revert.', 'flexifill-for-acf' ); ?></p>
 			</div>
 		<?php else : ?>
 			<div class="acfsi-table-wrap">
 				<table class="acfsi-table">
 					<thead>
 						<tr>
-							<th><?php esc_html_e( 'Date', 'acf-section-importer' ); ?></th>
-							<th><?php esc_html_e( 'Type', 'acf-section-importer' ); ?></th>
-							<th><?php esc_html_e( 'Target', 'acf-section-importer' ); ?></th>
-							<th><?php esc_html_e( 'Sections / layouts', 'acf-section-importer' ); ?></th>
-							<th><?php esc_html_e( 'User', 'acf-section-importer' ); ?></th>
-							<th><?php esc_html_e( 'Status', 'acf-section-importer' ); ?></th>
-							<th class="acfsi-col-actions"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'acf-section-importer' ); ?></span></th>
+							<th><?php esc_html_e( 'Date', 'flexifill-for-acf' ); ?></th>
+							<th><?php esc_html_e( 'Type', 'flexifill-for-acf' ); ?></th>
+							<th><?php esc_html_e( 'Target', 'flexifill-for-acf' ); ?></th>
+							<th><?php esc_html_e( 'Sections / layouts', 'flexifill-for-acf' ); ?></th>
+							<th><?php esc_html_e( 'User', 'flexifill-for-acf' ); ?></th>
+							<th><?php esc_html_e( 'Status', 'flexifill-for-acf' ); ?></th>
+							<th class="acfsi-col-actions"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'flexifill-for-acf' ); ?></span></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -54,12 +54,12 @@ $acfsi_pages = (int) ceil( $total / $per );
 						$acfsi_counts  = isset( $acfsi_item['report']['counts'] ) ? $acfsi_item['report']['counts'] : null;
 						?>
 						<tr>
-							<td data-label="<?php esc_attr_e( 'Date', 'acf-section-importer' ); ?>">
+							<td data-label="<?php esc_attr_e( 'Date', 'flexifill-for-acf' ); ?>">
 								<?php echo esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $acfsi_item['created_at'] ) ); ?>
 								<div class="acfsi-muted">#<?php echo (int) $acfsi_item['id']; ?></div>
 							</td>
-							<td data-label="<?php esc_attr_e( 'Type', 'acf-section-importer' ); ?>"><span class="acfsi-pill acfsi-pill-<?php echo esc_attr( $acfsi_item['type'] ); ?>"><?php echo 'layout' === $acfsi_item['type'] ? esc_html__( 'Layout', 'acf-section-importer' ) : esc_html__( 'Data', 'acf-section-importer' ); ?></span></td>
-							<td data-label="<?php esc_attr_e( 'Target', 'acf-section-importer' ); ?>">
+							<td data-label="<?php esc_attr_e( 'Type', 'flexifill-for-acf' ); ?>"><span class="acfsi-pill acfsi-pill-<?php echo esc_attr( $acfsi_item['type'] ); ?>"><?php echo 'layout' === $acfsi_item['type'] ? esc_html__( 'Layout', 'flexifill-for-acf' ) : esc_html__( 'Data', 'flexifill-for-acf' ); ?></span></td>
+							<td data-label="<?php esc_attr_e( 'Target', 'flexifill-for-acf' ); ?>">
 								<?php if ( 'data' === $acfsi_item['type'] && get_edit_post_link( (int) $acfsi_item['object_id'] ) ) : ?>
 									<a href="<?php echo esc_url( get_edit_post_link( (int) $acfsi_item['object_id'] ) ); ?>"><?php echo esc_html( $acfsi_item['object_label'] ); ?></a>
 								<?php else : ?>
@@ -67,21 +67,21 @@ $acfsi_pages = (int) ceil( $total / $per );
 								<?php endif; ?>
 								<?php if ( $acfsi_counts ) : ?>
 									<?php /* translators: 1: rows 2: fields updated 3: fields skipped */ ?>
-									<div class="acfsi-muted"><?php echo esc_html( sprintf( __( '%1$d rows · %2$d fields updated · %3$d skipped', 'acf-section-importer' ), $acfsi_counts['rows'], $acfsi_counts['updated'], $acfsi_counts['skipped'] ) ); ?></div>
+									<div class="acfsi-muted"><?php echo esc_html( sprintf( __( '%1$d rows · %2$d fields updated · %3$d skipped', 'flexifill-for-acf' ), $acfsi_counts['rows'], $acfsi_counts['updated'], $acfsi_counts['skipped'] ) ); ?></div>
 								<?php endif; ?>
 							</td>
-							<td data-label="<?php esc_attr_e( 'Sections', 'acf-section-importer' ); ?>"><div class="acfsi-summary-lines"><?php echo nl2br( esc_html( $acfsi_item['summary'] ) ); ?></div></td>
-							<td data-label="<?php esc_attr_e( 'User', 'acf-section-importer' ); ?>"><?php echo esc_html( $acfsi_user ? $acfsi_user->display_name : '—' ); ?></td>
-							<td data-label="<?php esc_attr_e( 'Status', 'acf-section-importer' ); ?>">
+							<td data-label="<?php esc_attr_e( 'Sections', 'flexifill-for-acf' ); ?>"><div class="acfsi-summary-lines"><?php echo nl2br( esc_html( $acfsi_item['summary'] ) ); ?></div></td>
+							<td data-label="<?php esc_attr_e( 'User', 'flexifill-for-acf' ); ?>"><?php echo esc_html( $acfsi_user ? $acfsi_user->display_name : '—' ); ?></td>
+							<td data-label="<?php esc_attr_e( 'Status', 'flexifill-for-acf' ); ?>">
 								<?php if ( 'reverted' === $acfsi_item['status'] ) : ?>
-									<span class="acfsi-pill acfsi-pill-muted"><?php esc_html_e( 'Reverted', 'acf-section-importer' ); ?></span>
+									<span class="acfsi-pill acfsi-pill-muted"><?php esc_html_e( 'Reverted', 'flexifill-for-acf' ); ?></span>
 								<?php else : ?>
-									<span class="acfsi-pill acfsi-pill-ok"><?php esc_html_e( 'Applied', 'acf-section-importer' ); ?></span>
+									<span class="acfsi-pill acfsi-pill-ok"><?php esc_html_e( 'Applied', 'flexifill-for-acf' ); ?></span>
 								<?php endif; ?>
 							</td>
 							<td class="acfsi-col-actions">
 								<?php if ( 'applied' === $acfsi_item['status'] && $acfsi_can ) : ?>
-									<button type="button" class="button button-small" data-revert="<?php echo (int) $acfsi_item['id']; ?>"><span class="dashicons dashicons-undo" aria-hidden="true"></span> <?php esc_html_e( 'Revert', 'acf-section-importer' ); ?></button>
+									<button type="button" class="button button-small" data-revert="<?php echo (int) $acfsi_item['id']; ?>"><span class="dashicons dashicons-undo" aria-hidden="true"></span> <?php esc_html_e( 'Revert', 'flexifill-for-acf' ); ?></button>
 								<?php endif; ?>
 							</td>
 						</tr>
