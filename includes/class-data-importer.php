@@ -109,7 +109,7 @@ class Data_Importer {
 				}
 				$out['sections'][] = array(
 					'layout' => sanitize_key( $section['layout'] ) === $section['layout'] ? $section['layout'] : sanitize_text_field( $section['layout'] ),
-					'fields' => $section['fields'],
+					'fields' => self::sanitize_field_names( $section['fields'], $label . sprintf( 'Section %d', $n ), $out['warnings'] ),
 				);
 			}
 		}
@@ -125,6 +125,35 @@ class Data_Importer {
 		}
 
 		$out['ok'] = empty( $out['errors'] ) && ! empty( $out['sections'] );
+		return $out;
+	}
+
+	/**
+	 * Sanitize the field names (object keys) of an incoming fields object, recursively.
+	 * ACF field names only use letters, numbers, "_" and "-". Any other key is dropped
+	 * with a warning, so raw names never reach the response or the database.
+	 *
+	 * @param array  $fields   name => value (values may hold nested objects).
+	 * @param string $where    Context for messages.
+	 * @param array  $warnings (out).
+	 * @return array
+	 */
+	public static function sanitize_field_names( array $fields, $where, array &$warnings ) {
+		$out = array();
+		foreach ( $fields as $name => $value ) {
+			if ( is_int( $name ) ) {
+				$out[ $name ] = is_array( $value ) ? self::sanitize_field_names( $value, $where, $warnings ) : $value;
+				continue;
+			}
+			$clean = sanitize_text_field( (string) $name );
+			if ( '' === $clean || ! preg_match( '/^[A-Za-z0-9_-]+$/', $clean ) || $clean !== $name ) {
+				$shown = preg_replace( '/[^A-Za-z0-9_ -]/', '', $clean );
+				/* translators: 1: section 2: field name */
+				$warnings[] = sprintf( __( '%1$s: invalid field name "%2$s" — skipped. Field names may only use letters, numbers, "_" and "-".', 'flexifill-for-acf' ), $where, '' === $shown ? '?' : $shown );
+				continue;
+			}
+			$out[ $clean ] = is_array( $value ) ? self::sanitize_field_names( $value, $where, $warnings ) : $value;
+		}
 		return $out;
 	}
 

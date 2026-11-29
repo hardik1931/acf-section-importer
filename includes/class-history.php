@@ -33,7 +33,7 @@ class History {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		$charset = $wpdb->get_charset_collate();
-		$table   = self::table();
+		$table = esc_sql( self::table() );
 		dbDelta(
 			"CREATE TABLE {$table} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -103,7 +103,7 @@ class History {
 	 */
 	public static function get( $id ) {
 		global $wpdb;
-		$table = self::table();
+		$table = esc_sql( self::table() );
 		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore
 		if ( ! $row ) {
 			return null;
@@ -114,29 +114,75 @@ class History {
 	}
 
 	/**
-	 * Paged list.
+	 * Distinct post IDs that have history entries of a type.
 	 *
-	 * @param int    $page Page.
-	 * @param int    $per  Per page.
-	 * @param string $type Filter by type ('' = all).
-	 * @return array { items, total }
+	 * @param string $type Entry type.
+	 * @return int[]
 	 */
-	public static function query( $page = 1, $per = 20, $type = '' ) {
+	public static function object_ids( $type = 'data' ) {
 		global $wpdb;
 		self::maybe_upgrade();
-		$table  = self::table();
+		$table = esc_sql( self::table() );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT object_id FROM {$table} WHERE type = %s", $type ) );
+		return array_map( 'intval', $ids );
+	}
+
+	/**
+	 * Paged list.
+	 *
+	 * @param int        $page       Page.
+	 * @param int        $per        Per page.
+	 * @param string     $type       Filter by type ('' = all).
+	 * @param int[]|null $object_ids Only entries for these post IDs (null = no restriction).
+	 * @return array { items, total }
+	 */
+	public static function query( $page = 1, $per = 20, $type = '', $object_ids = null ) {
+		global $wpdb;
+		self::maybe_upgrade();
+		if ( is_array( $object_ids ) && ! $object_ids ) {
+			return array(
+				'items' => array(),
+				'total' => 0,
+			);
+		}
+		$table  = esc_sql( self::table() );
 		$offset = max( 0, ( $page - 1 ) * $per );
-		$where  = $type ? $wpdb->prepare( 'WHERE type = %s', $type ) : '';
+		$type   = (string) $type;
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$items = $wpdb->get_results(
-			$wpdb->prepare( "SELECT id, type, created_at, user_id, object_id, object_label, summary, status, reverted_at, report FROM {$table} {$where} ORDER BY id DESC LIMIT %d OFFSET %d", $per, $offset ),
-			ARRAY_A
-		);
-		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} {$where}" );
+		if ( null === $object_ids ) {
+			$items = $wpdb->get_results(
+				$wpdb->prepare( "SELECT id, type, created_at, user_id, object_id, object_label, summary, status, reverted_at, report FROM {$table} WHERE ( %s = '' OR type = %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $type, $type, $per, $offset ),
+				ARRAY_A
+			);
+			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE ( %s = '' OR type = %s )", $type, $type ) );
+		} else {
+			// Restricted view: keep only entries for the allowed posts, then page in PHP.
+			$allowed = array_flip( array_map( 'absint', $object_ids ) );
+			$rows    = $wpdb->get_results(
+				$wpdb->prepare( "SELECT id, object_id FROM {$table} WHERE ( %s = '' OR type = %s ) ORDER BY id DESC", $type, $type ),
+				ARRAY_A
+			);
+			$ids = array();
+			foreach ( $rows as $row ) {
+				if ( isset( $allowed[ (int) $row['object_id'] ] ) ) {
+					$ids[] = (int) $row['id'];
+				}
+			}
+			$total = count( $ids );
+			$items = array();
+			foreach ( array_slice( $ids, $offset, $per ) as $id ) {
+				$row = $wpdb->get_row( $wpdb->prepare( "SELECT id, type, created_at, user_id, object_id, object_label, summary, status, reverted_at, report FROM {$table} WHERE id = %d", $id ), ARRAY_A );
+				if ( $row ) {
+					$items[] = $row;
+				}
+			}
+		}
 		// phpcs:enable
 		foreach ( $items as &$item ) {
 			$item['report'] = json_decode( $item['report'], true );
 		}
+		unset( $item );
 		return array(
 			'items' => $items,
 			'total' => $total,
@@ -171,7 +217,7 @@ class History {
 		if ( $keep <= 0 ) {
 			return;
 		}
-		$table = self::table();
+		$table = esc_sql( self::table() );
 		// phpcs:disable WordPress.DB
 		$cut = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} ORDER BY id DESC LIMIT 1 OFFSET %d", $keep ) );
 		if ( $cut ) {

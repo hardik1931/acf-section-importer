@@ -150,22 +150,41 @@ class Admin {
 
 	/** History. */
 	public function page_history() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters.
-		$paged = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-		$type  = isset( $_GET['type'] ) && in_array( $_GET['type'], array( 'data', 'layout' ), true ) ? sanitize_key( $_GET['type'] ) : '';
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters; access is checked per entry below.
+		$paged = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1;
+		$type  = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
 		// phpcs:enable
+		if ( ! in_array( $type, array( 'data', 'layout' ), true ) ) {
+			$type = '';
+		}
+
+		// Administrators see every entry. Other users only see data imports for posts they can edit.
+		$object_ids = null;
+		if ( ! current_user_can( Plugin::admin_cap() ) ) {
+			$type       = 'data';
+			$object_ids = array_values(
+				array_filter(
+					History::object_ids( 'data' ),
+					function ( $id ) {
+						return current_user_can( 'edit_post', $id );
+					}
+				)
+			);
+		}
+
 		$per  = 20;
-		$list = History::query( $paged, $per, $type );
+		$list = History::query( $paged, $per, $type, $object_ids );
 		$this->render(
 			'history',
 			__( 'Import History', 'flexifill-for-acf' ),
 			__( 'Every import is backed up. Revert restores the field exactly as it was before that import.', 'flexifill-for-acf' ),
 			array(
-				'items' => $list['items'],
-				'total' => $list['total'],
-				'paged' => $paged,
-				'per'   => $per,
-				'type'  => $type,
+				'items'     => $list['items'],
+				'total'     => $list['total'],
+				'paged'     => $paged,
+				'per'       => $per,
+				'type'      => $type,
+				'all_types' => null === $object_ids,
 			)
 		);
 	}

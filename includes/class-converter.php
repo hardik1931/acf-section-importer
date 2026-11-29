@@ -48,7 +48,7 @@ class Converter {
 		$index = Schema::index_by_name( $sub_fields );
 		$out   = array();
 		foreach ( (array) $values as $name => $value ) {
-			$name = (string) $name;
+			$name = sanitize_text_field( (string) $name );
 			$p    = $path ? $path . ' › ' . $name : $name;
 			if ( ! isset( $index[ $name ] ) ) {
 				$unknown[]        = $p;
@@ -278,7 +278,7 @@ class Converter {
 		}
 		$target = isset( $value['target'] ) ? (string) $value['target'] : '';
 		if ( ! in_array( $target, array( '', '_blank', '_self', '_parent', '_top' ), true ) ) {
-			$this->warnings[] = sprintf( '%s: invalid link target "%s" — cleared.', $path, $target );
+			$this->warnings[] = sprintf( '%s: invalid link target "%s" — cleared.', $path, sanitize_text_field( $target ) );
 			$target           = '';
 		}
 		$link = array(
@@ -333,7 +333,7 @@ class Converter {
 			$name   = isset( $row['layout'] ) ? $row['layout'] : ( isset( $row['acf_fc_layout'] ) ? $row['acf_fc_layout'] : '' );
 			$layout = Schema::get_layout( $field, (string) $name );
 			if ( ! $layout ) {
-				$this->warnings[] = sprintf( '%s[%d]: unknown layout "%s" — row skipped.', $path, $i + 1, $name );
+				$this->warnings[] = sprintf( '%s[%d]: unknown layout "%s" — row skipped.', $path, $i + 1, sanitize_text_field( (string) $name ) );
 				continue;
 			}
 			$fields = isset( $row['fields'] ) && is_array( $row['fields'] ) ? $row['fields'] : array();
@@ -381,7 +381,7 @@ class Converter {
 				$valid[] = sanitize_text_field( $item );
 				continue;
 			}
-			$this->warnings[] = sprintf( '%s: "%s" is not a valid choice (allowed: %s).', $path, $item, implode( ', ', array_keys( $choices ) ) );
+			$this->warnings[] = sprintf( '%s: "%s" is not a valid choice (allowed: %s).', $path, sanitize_text_field( (string) $item ), implode( ', ', array_map( 'sanitize_text_field', array_map( 'strval', array_keys( $choices ) ) ) ) );
 		}
 
 		if ( $items && ! $valid ) {
@@ -437,7 +437,7 @@ class Converter {
 		$ids      = array();
 		foreach ( $items as $item ) {
 			if ( ! is_numeric( $item ) ) {
-				$this->warnings[] = sprintf( '%s: "%s" is not a numeric %s ID — ignored.', $path, is_scalar( $item ) ? $item : gettype( $item ), $what );
+				$this->warnings[] = sprintf( '%s: "%s" is not a numeric %s ID — ignored.', $path, is_scalar( $item ) ? sanitize_text_field( (string) $item ) : gettype( $item ), $what );
 				continue;
 			}
 			$id = (int) $item;

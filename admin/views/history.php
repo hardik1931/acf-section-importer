@@ -7,7 +7,8 @@
  * @var int    $total Total rows.
  * @var int    $paged Current page.
  * @var int    $per   Per page.
- * @var string $type  Filter.
+ * @var string $type      Filter.
+ * @var bool   $all_types Whether the viewer may see layout imports.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,11 +19,13 @@ $acfsi_pages = (int) ceil( $total / $per );
 <div class="acfsi-app" data-acfsi-page="history">
 	<section class="acfsi-card acfsi-card-flush">
 		<div class="acfsi-table-head">
+			<?php if ( $all_types ) : ?>
 			<div class="acfsi-filter">
 				<a href="<?php echo esc_url( $acfsi_base ); ?>" class="<?php echo '' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'All', 'flexifill-for-acf' ); ?></a>
 				<a href="<?php echo esc_url( add_query_arg( 'type', 'data', $acfsi_base ) ); ?>" class="<?php echo 'data' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Data imports', 'flexifill-for-acf' ); ?></a>
 				<a href="<?php echo esc_url( add_query_arg( 'type', 'layout', $acfsi_base ) ); ?>" class="<?php echo 'layout' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Layout imports', 'flexifill-for-acf' ); ?></a>
 			</div>
+			<?php endif; ?>
 			<?php /* translators: %d: count */ ?>
 			<span class="acfsi-muted"><?php echo esc_html( sprintf( _n( '%d import', '%d imports', $total, 'flexifill-for-acf' ), $total ) ); ?></span>
 		</div>
@@ -52,6 +55,9 @@ $acfsi_pages = (int) ceil( $total / $per );
 						$acfsi_user    = get_userdata( (int) $acfsi_item['user_id'] );
 						$acfsi_can     = 'layout' === $acfsi_item['type'] ? current_user_can( \ACFSI\Plugin::admin_cap() ) : current_user_can( 'edit_post', (int) $acfsi_item['object_id'] );
 						$acfsi_counts  = isset( $acfsi_item['report']['counts'] ) ? $acfsi_item['report']['counts'] : null;
+						if ( ! $all_types && ! $acfsi_can ) {
+							continue; // Non-admins never see entries for posts they cannot edit.
+						}
 						?>
 						<tr>
 							<td data-label="<?php esc_attr_e( 'Date', 'flexifill-for-acf' ); ?>">
