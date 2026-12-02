@@ -24,6 +24,7 @@ $acfsi_pages = (int) ceil( $total / $per );
 				<a href="<?php echo esc_url( $acfsi_base ); ?>" class="<?php echo '' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'All', 'flexible-layout-importer-for-acf' ); ?></a>
 				<a href="<?php echo esc_url( add_query_arg( 'type', 'data', $acfsi_base ) ); ?>" class="<?php echo 'data' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Data imports', 'flexible-layout-importer-for-acf' ); ?></a>
 				<a href="<?php echo esc_url( add_query_arg( 'type', 'layout', $acfsi_base ) ); ?>" class="<?php echo 'layout' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Layout imports', 'flexible-layout-importer-for-acf' ); ?></a>
+				<a href="<?php echo esc_url( add_query_arg( 'type', 'replace', $acfsi_base ) ); ?>" class="<?php echo 'replace' === $type ? 'is-active' : ''; ?>"><?php esc_html_e( 'Replacements', 'flexible-layout-importer-for-acf' ); ?></a>
 			</div>
 			<?php endif; ?>
 			<?php /* translators: %d: count */ ?>
@@ -64,9 +65,9 @@ $acfsi_pages = (int) ceil( $total / $per );
 								<?php echo esc_html( mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $acfsi_item['created_at'] ) ); ?>
 								<div class="acfsi-muted">#<?php echo (int) $acfsi_item['id']; ?></div>
 							</td>
-							<td data-label="<?php esc_attr_e( 'Type', 'flexible-layout-importer-for-acf' ); ?>"><span class="acfsi-pill acfsi-pill-<?php echo esc_attr( $acfsi_item['type'] ); ?>"><?php echo 'layout' === $acfsi_item['type'] ? esc_html__( 'Layout', 'flexible-layout-importer-for-acf' ) : esc_html__( 'Data', 'flexible-layout-importer-for-acf' ); ?></span></td>
+							<td data-label="<?php esc_attr_e( 'Type', 'flexible-layout-importer-for-acf' ); ?>"><span class="acfsi-pill acfsi-pill-<?php echo esc_attr( $acfsi_item['type'] ); ?>"><?php echo 'layout' === $acfsi_item['type'] ? esc_html__( 'Layout', 'flexible-layout-importer-for-acf' ) : ( 'replace' === $acfsi_item['type'] ? esc_html__( 'Replace', 'flexible-layout-importer-for-acf' ) : esc_html__( 'Data', 'flexible-layout-importer-for-acf' ) ); ?></span></td>
 							<td data-label="<?php esc_attr_e( 'Target', 'flexible-layout-importer-for-acf' ); ?>">
-								<?php if ( 'data' === $acfsi_item['type'] && get_edit_post_link( (int) $acfsi_item['object_id'] ) ) : ?>
+								<?php if ( in_array( $acfsi_item['type'], array( 'data', 'replace' ), true ) && get_edit_post_link( (int) $acfsi_item['object_id'] ) ) : ?>
 									<a href="<?php echo esc_url( get_edit_post_link( (int) $acfsi_item['object_id'] ) ); ?>"><?php echo esc_html( $acfsi_item['object_label'] ); ?></a>
 								<?php else : ?>
 									<?php echo esc_html( $acfsi_item['object_label'] ); ?>

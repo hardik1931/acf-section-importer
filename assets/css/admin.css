@@ -231,3 +231,22 @@
 	.acfsi-table td[data-label]::before { content: attr(data-label); flex: 0 0 110px; font-weight: 600; color: var(--acfsi-muted); }
 	.acfsi-table .acfsi-col-actions { text-align: left; width: auto; }
 }
+
+/* Layout Usage + Find & Replace (additive) */
+.acfsi-pill-replace { background: var(--acfsi-ok-soft); color: var(--acfsi-ok); }
+.acfsi-layout-list { max-height: 300px; overflow-y: auto; border: 1px solid var(--acfsi-border); border-radius: 8px; margin: 0; padding: 0; list-style: none; }
+.acfsi-layout-list li { margin: 0; border-bottom: 1px solid #f0f0f1; }
+.acfsi-layout-list li:last-child { border-bottom: 0; }
+.acfsi-layout-list label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; cursor: pointer; }
+.acfsi-layout-list label:has(input:checked) { background: var(--acfsi-accent-soft); }
+.acfsi-layout-list.is-exclude label:has(input:checked) { background: var(--acfsi-err-soft, #fcf0f1); text-decoration: line-through; }
+.acfsi-layout-list .acfsi-note { margin: 0; }
+.acfsi-field textarea { width: 100%; }
+.acfsi-progress { height: 6px; border-radius: 3px; background: var(--acfsi-bg); overflow: hidden; margin: 6px 0 12px; }
+.acfsi-progress > span { display: block; height: 100%; width: 0; background: var(--acfsi-accent); transition: width .2s; }
+.acfsi-val mark { background: #fcf9e8; color: inherit; outline: 1px solid #dba617; border-radius: 2px; }
+.acfsi-val-new mark { background: var(--acfsi-ok-soft); outline-color: var(--acfsi-ok); }
+.acfsi-val-scroll { max-height: 140px; overflow-y: auto; white-space: pre-wrap; }
+.acfsi-confirm-danger { border: 1px solid #d63638; background: #fcf0f1; }
+.acfsi-confirm ul { margin: 6px 0 10px 18px; list-style: disc; }
+.acfsi-field[data-urls-wrap][hidden] { display: none; }

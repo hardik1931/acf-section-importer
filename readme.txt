@@ -24,6 +24,8 @@ Requires ACF PRO (Flexible Content + Repeater) or Secure Custom Fields.
 * **Bulk Apply** – apply one data JSON to many pages at once.
 * **Tools** – download sample JSON generated from your real field group, validate JSON against a layout, and export a layout definition.
 * **Import History** – every import is backed up and can be reverted in one click.
+* **Layout Usage** – search a layout and see every page, post and custom post type that uses it, with its position on each page.
+* **Find & Replace** – replace text inside the fields of one, several or all layouts (with exclusions), across the whole site or only on URLs you paste. Dry run first, exact or case-insensitive match, a confirmation when the new value is empty, and every change is logged in History with one-click revert.
 * **WP-CLI** – `wp acf-importer import`, `history` and `revert` commands.
 * Supports text, textarea, WYSIWYG, number, email, URL, true/false, image, file, gallery, link, repeater, group, nested flexible content, choice fields and relational fields.
 * Image and file URLs are downloaded to the Media Library and reused on later imports.
@@ -58,6 +60,14 @@ No. Only the rows and fields you select are written. Everything else stays as it
 `{ "format": "acf-section-data", "version": 1, "sections": [ { "layout": "hero_section", "fields": { "hero_title": "Text here" } } ] }`
 
 Use **Tools → Download sample data JSON** to get a ready-made file for your own layouts.
+
+= Which fields does Find & Replace change? =
+
+Only text fields inside the chosen layouts: text, text area, WYSIWYG, email, URL and the title/URL of link fields, including those inside repeaters and groups in the layout. Select values, numbers, images and relationships are never changed. A result that would be an invalid URL or email is skipped and reported.
+
+= Can I undo a Find & Replace? =
+
+Yes. Each changed post gets a backup in Import History (filter: Replacements) and can be reverted in one click.
 
 == Changelog ==
 

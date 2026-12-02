@@ -19,6 +19,9 @@ class Admin {
 	/** @var string[] Hook suffixes of our screens. */
 	private $hooks = array();
 
+	/** @var string[] Screen hooks of Layout Usage and Find & Replace. */
+	private $tool_hooks = array();
+
 	/**
 	 * Hooks.
 	 */
@@ -56,11 +59,17 @@ class Admin {
 			array( self::SLUG . '-layout', __( 'Import Layout', 'flexible-layout-importer-for-acf' ), $admin, 'page_layout' ),
 			array( self::SLUG . '-bulk', __( 'Bulk Apply', 'flexible-layout-importer-for-acf' ), $data, 'page_bulk' ),
 			array( self::SLUG . '-tools', __( 'Tools', 'flexible-layout-importer-for-acf' ), $data, 'page_tools' ),
+			array( self::SLUG . '-usage', __( 'Layout Usage', 'flexible-layout-importer-for-acf' ), $data, 'page_usage' ),
+			array( self::SLUG . '-replace', __( 'Find & Replace', 'flexible-layout-importer-for-acf' ), $data, 'page_replace' ),
 			array( self::SLUG . '-history', __( 'Import History', 'flexible-layout-importer-for-acf' ), $data, 'page_history' ),
 			array( self::SLUG . '-settings', __( 'Settings', 'flexible-layout-importer-for-acf' ), $admin, 'page_settings' ),
 		);
 		foreach ( $pages as $p ) {
-			$this->hooks[] = add_submenu_page( self::SLUG, $p[1] . ' ‹ ' . __( 'Layout Importer', 'flexible-layout-importer-for-acf' ), $p[1], $p[2], $p[0], array( $this, $p[3] ) );
+			$hook          = add_submenu_page( self::SLUG, $p[1] . ' ‹ ' . __( 'Layout Importer', 'flexible-layout-importer-for-acf' ), $p[1], $p[2], $p[0], array( $this, $p[3] ) );
+			$this->hooks[] = $hook;
+			if ( in_array( $p[3], array( 'page_usage', 'page_replace' ), true ) ) {
+				$this->tool_hooks[] = $hook;
+			}
 		}
 	}
 
@@ -75,6 +84,9 @@ class Admin {
 		}
 		wp_enqueue_style( 'acfsi-admin', ACFSI_URL . 'assets/css/admin.css', array(), ACFSI_VERSION );
 		wp_enqueue_script( 'acfsi-admin', ACFSI_URL . 'assets/js/admin.js', array(), ACFSI_VERSION, true );
+		if ( in_array( $hook, $this->tool_hooks, true ) ) {
+			wp_enqueue_script( 'acfsi-layout-tools', ACFSI_URL . 'assets/js/layout-tools.js', array( 'acfsi-admin' ), ACFSI_VERSION, true );
+		}
 
 		$types = array();
 		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $pt ) {
@@ -148,23 +160,34 @@ class Admin {
 		$this->render( 'tools', __( 'Tools', 'flexible-layout-importer-for-acf' ), __( 'Generate sample JSON from your real field groups, validate JSON against a layout and export layout definitions.', 'flexible-layout-importer-for-acf' ) );
 	}
 
+	/** Layout Usage. */
+	public function page_usage() {
+		$this->render( 'usage', __( 'Layout Usage', 'flexible-layout-importer-for-acf' ), __( 'Find every page, post and custom post type item that uses a layout, with its position on the page.', 'flexible-layout-importer-for-acf' ) );
+	}
+
+	/** Find & Replace. */
+	public function page_replace() {
+		$this->render( 'replace', __( 'Find & Replace', 'flexible-layout-importer-for-acf' ), __( 'Replace text inside the fields of chosen layouts across the site. A dry run always comes first, and every change can be reverted from History.', 'flexible-layout-importer-for-acf' ) );
+	}
+
 	/** History. */
 	public function page_history() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters; access is checked per entry below.
 		$paged = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1;
 		$type  = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
 		// phpcs:enable
-		if ( ! in_array( $type, array( 'data', 'layout' ), true ) ) {
+		if ( ! in_array( $type, array( 'data', 'layout', 'replace' ), true ) ) {
 			$type = '';
 		}
 
-		// Administrators see every entry. Other users only see data imports for posts they can edit.
+		// Administrators see every entry. Other users only see data imports and
+		// replacements for posts they can edit.
 		$object_ids = null;
 		if ( ! current_user_can( Plugin::admin_cap() ) ) {
-			$type       = 'data';
+			$type       = 'replace' === $type ? 'replace' : ( 'data' === $type ? 'data' : '' );
 			$object_ids = array_values(
 				array_filter(
-					History::object_ids( 'data' ),
+					array_unique( array_merge( History::object_ids( 'data' ), History::object_ids( 'replace' ) ) ),
 					function ( $id ) {
 						return current_user_can( 'edit_post', $id );
 					}

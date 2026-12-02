@@ -64,6 +64,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			new Admin();
 			new Ajax();
+			new Replace_Ajax();
 		}
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

@@ -15,6 +15,8 @@ $acfsi_tabs = array(
 	'layout'   => array( 'acfsi-layout', __( 'Import Layout', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::admin_cap() ),
 	'bulk'     => array( 'acfsi-bulk', __( 'Bulk Apply', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
 	'tools'    => array( 'acfsi-tools', __( 'Tools', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
+	'usage'    => array( 'acfsi-usage', __( 'Layout Usage', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
+	'replace'  => array( 'acfsi-replace', __( 'Find & Replace', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
 	'history'  => array( 'acfsi-history', __( 'History', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
 	'settings' => array( 'acfsi-settings', __( 'Settings', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::admin_cap() ),
 );
