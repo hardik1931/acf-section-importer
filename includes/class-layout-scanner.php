@@ -364,10 +364,10 @@ class Layout_Scanner {
 			return '';
 		}
 		if ( 'email' === $item['type'] && sanitize_email( $after ) !== $after ) {
-			return __( 'The result would not be a valid email address.', 'flexible-layout-importer-for-acf' );
+			return __( 'The result would not be a valid email address.', 'flexible-content-layout-importer-for-acf' );
 		}
 		if ( ( 'url' === $item['type'] || 'url' === $item['part'] ) && esc_url_raw( $after ) !== $after ) {
-			return __( 'The result would not be a valid URL.', 'flexible-layout-importer-for-acf' );
+			return __( 'The result would not be a valid URL.', 'flexible-content-layout-importer-for-acf' );
 		}
 		return '';
 	}

@@ -1,5 +1,5 @@
 /**
- * Flexible Layout Importer for ACF — admin UI (vanilla JS, no dependencies).
+ * Flexible Content Layout Importer for ACF — admin UI (vanilla JS, no dependencies).
  *
  * Screens are selected by [data-acfsi-page]. The server re-validates everything;
  * this file only drives the UI.

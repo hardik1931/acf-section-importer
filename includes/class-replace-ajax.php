@@ -40,10 +40,10 @@ class Replace_Ajax {
 	 */
 	private function guard() {
 		if ( ! check_ajax_referer( Ajax::NONCE, 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed. Reload the page and try again.', 'flexible-layout-importer-for-acf' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Security check failed. Reload the page and try again.', 'flexible-content-layout-importer-for-acf' ) ), 403 );
 		}
 		if ( ! current_user_can( Plugin::data_cap() ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'flexible-layout-importer-for-acf' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'flexible-content-layout-importer-for-acf' ) ), 403 );
 		}
 	}
 
@@ -105,7 +105,7 @@ class Replace_Ajax {
 		$ids     = array_map( 'sanitize_text_field', array_filter( $this->json( 'layouts' ), 'is_string' ) );
 		$targets = Layout_Scanner::targets( $this->flag( 'all' ), $ids );
 		if ( ! $targets ) {
-			wp_send_json_error( array( 'message' => __( 'Select at least one layout.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Select at least one layout.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		return $targets;
 	}
@@ -155,7 +155,7 @@ class Replace_Ajax {
 		$pto = get_post_type_object( $post->post_type );
 		return array(
 			'id'     => $post->ID,
-			'title'  => get_the_title( $post ) ? get_the_title( $post ) : __( '(no title)', 'flexible-layout-importer-for-acf' ),
+			'title'  => get_the_title( $post ) ? get_the_title( $post ) : __( '(no title)', 'flexible-content-layout-importer-for-acf' ),
 			'type'   => $pto ? $pto->labels->singular_name : $post->post_type,
 			'status' => $post->post_status,
 			'edit'   => (string) get_edit_post_link( $post->ID, 'raw' ),
@@ -222,7 +222,7 @@ class Replace_Ajax {
 		$targets = $this->targets_or_fail();
 		$find    = $this->raw_text( 'find' );
 		if ( '' === $find ) {
-			wp_send_json_error( array( 'message' => __( 'Enter the old value to search for.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Enter the old value to search for.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		$replace    = $this->raw_text( 'replace' );
 		$match_case = $this->flag( 'match_case' );
@@ -235,7 +235,7 @@ class Replace_Ajax {
 				if ( $this->flag( 'by_ids' ) ) {
 					$skipped[] = array(
 						'post'   => '#' . $id,
-						'reason' => __( 'Post not found, or its status/type is not scanned.', 'flexible-layout-importer-for-acf' ),
+						'reason' => __( 'Post not found, or its status/type is not scanned.', 'flexible-content-layout-importer-for-acf' ),
 					);
 				}
 				continue;
@@ -247,7 +247,7 @@ class Replace_Ajax {
 			if ( ! current_user_can( 'edit_post', $post->ID ) ) {
 				$skipped[] = array(
 					'post'   => '#' . $post->ID,
-					'reason' => __( 'You are not allowed to edit this post.', 'flexible-layout-importer-for-acf' ),
+					'reason' => __( 'You are not allowed to edit this post.', 'flexible-content-layout-importer-for-acf' ),
 				);
 				continue;
 			}
@@ -314,21 +314,21 @@ class Replace_Ajax {
 			if ( ! $post ) {
 				$bad[] = array(
 					'url'    => sanitize_text_field( $line ),
-					'reason' => $url && $host !== $home ? __( 'Not a URL of this site.', 'flexible-layout-importer-for-acf' ) : __( 'No page or post found at this URL.', 'flexible-layout-importer-for-acf' ),
+					'reason' => $url && $host !== $home ? __( 'Not a URL of this site.', 'flexible-content-layout-importer-for-acf' ) : __( 'No page or post found at this URL.', 'flexible-content-layout-importer-for-acf' ),
 				);
 				continue;
 			}
 			if ( ! current_user_can( 'edit_post', $post->ID ) ) {
 				$bad[] = array(
 					'url'    => sanitize_text_field( $line ),
-					'reason' => __( 'You are not allowed to edit this post.', 'flexible-layout-importer-for-acf' ),
+					'reason' => __( 'You are not allowed to edit this post.', 'flexible-content-layout-importer-for-acf' ),
 				);
 				continue;
 			}
 			$found[ $post->ID ] = array_merge( $this->post_info( $post ), array( 'url' => $url ) );
 		}
 		if ( ! $found && ! $bad ) {
-			wp_send_json_error( array( 'message' => __( 'Enter at least one URL.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Enter at least one URL.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		wp_send_json_success(
 			array(
@@ -344,11 +344,11 @@ class Replace_Ajax {
 		$targets = $this->targets_or_fail();
 		$find    = $this->raw_text( 'find' );
 		if ( '' === $find ) {
-			wp_send_json_error( array( 'message' => __( 'Enter the old value to search for.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Enter the old value to search for.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		$replace = $this->raw_text( 'replace' );
 		if ( '' === $replace && ! $this->flag( 'confirm_empty' ) ) {
-			wp_send_json_error( array( 'message' => __( 'The new value is empty, so the matched text would be deleted. Confirm the deletion first.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The new value is empty, so the matched text would be deleted. Confirm the deletion first.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		$limit = (int) Plugin::setting( 'history_limit', 200 );
 		$total = $this->int( 'run_total' );
@@ -356,7 +356,7 @@ class Replace_Ajax {
 			wp_send_json_error(
 				array(
 					/* translators: 1: posts in this run 2: history limit */
-					'message' => sprintf( __( 'This update would change %1$d posts, but Import History keeps only %2$d backups, so some could not be reverted. Raise "History limit" in Settings (0 keeps all), or update fewer posts at once.', 'flexible-layout-importer-for-acf' ), $total, $limit ),
+					'message' => sprintf( __( 'This update would change %1$d posts, but Import History keeps only %2$d backups, so some could not be reverted. Raise "History limit" in Settings (0 keeps all), or update fewer posts at once.', 'flexible-content-layout-importer-for-acf' ), $total, $limit ),
 				)
 			);
 		}
@@ -369,7 +369,7 @@ class Replace_Ajax {
 					'post_id' => $id,
 					'post'    => '#' . $id,
 					'status'  => 'skipped',
-					'message' => __( 'Run the dry run first.', 'flexible-layout-importer-for-acf' ),
+					'message' => __( 'Run the dry run first.', 'flexible-content-layout-importer-for-acf' ),
 					'fields'  => 0,
 					'history' => array(),
 				);

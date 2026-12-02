@@ -1,4 +1,4 @@
-/* Flexible Layout Importer for ACF — admin styles. Built on WordPress admin conventions, no external libraries. */
+/* Flexible Content Layout Importer for ACF — admin styles. Built on WordPress admin conventions, no external libraries. */
 
 .acfsi-wrap {
 	--acfsi-accent: var(--wp-admin-theme-color, #2271b1);

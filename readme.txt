@@ -1,4 +1,4 @@
-=== Flexible Layout Importer for ACF ===
+=== Flexible Content Layout Importer for ACF ===
 Contributors: hardik2104
 Tags: acf, flexible content, import, json, layouts
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Import JSON content into ACF Flexible Content rows and add layout definitions, w
 
 == Description ==
 
-Flexible Layout Importer for ACF fills ACF **Flexible Content** sections from a JSON file instead of copy-pasting content field by field. It can also import new **layout definitions** into a Flexible Content field, with duplicate checks and a full change preview.
+Flexible Content Layout Importer for ACF fills ACF **Flexible Content** sections from a JSON file instead of copy-pasting content field by field. It can also import new **layout definitions** into a Flexible Content field, with duplicate checks and a full change preview.
 
 Requires ACF PRO (Flexible Content + Repeater) or Secure Custom Fields.
 

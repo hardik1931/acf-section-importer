@@ -1,5 +1,5 @@
 /**
- * Flexible Layout Importer for ACF — Layout Usage + Find & Replace screens
+ * Flexible Content Layout Importer for ACF — Layout Usage + Find & Replace screens
  * (vanilla JS, no dependencies). Loaded only on those two screens.
  *
  * The server re-validates everything and re-computes every change before saving;

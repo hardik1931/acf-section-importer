@@ -52,10 +52,10 @@ class Ajax {
 	 */
 	private function guard( $cap ) {
 		if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed. Reload the page and try again.', 'flexible-layout-importer-for-acf' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Security check failed. Reload the page and try again.', 'flexible-content-layout-importer-for-acf' ) ), 403 );
 		}
 		if ( ! current_user_can( $cap ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'flexible-layout-importer-for-acf' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'flexible-content-layout-importer-for-acf' ) ), 403 );
 		}
 	}
 
@@ -110,7 +110,7 @@ class Ajax {
 		if ( ! $parsed['ok'] ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'The JSON is not valid.', 'flexible-layout-importer-for-acf' ),
+					'message' => __( 'The JSON is not valid.', 'flexible-content-layout-importer-for-acf' ),
 					'errors'  => $parsed['errors'],
 				)
 			);
@@ -151,7 +151,7 @@ class Ajax {
 		$type  = sanitize_key( $this->text( 'post_type' ) );
 		$types = array_values( array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment' ) ) );
 		if ( $type && ! in_array( $type, $types, true ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid post type.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid post type.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		$args = array(
 			'post_type'        => $type ? $type : $types,
@@ -175,7 +175,7 @@ class Ajax {
 			$pto     = get_post_type_object( $p->post_type );
 			$items[] = array(
 				'id'        => $p->ID,
-				'title'     => get_the_title( $p ) ? get_the_title( $p ) : __( '(no title)', 'flexible-layout-importer-for-acf' ),
+				'title'     => get_the_title( $p ) ? get_the_title( $p ) : __( '(no title)', 'flexible-content-layout-importer-for-acf' ),
 				'type'      => $p->post_type,
 				'typeLabel' => $pto ? $pto->labels->singular_name : $p->post_type,
 				'status'    => $p->post_status,
@@ -190,7 +190,7 @@ class Ajax {
 		$this->guard( Plugin::data_cap() );
 		$post_id = $this->int( 'post_id' );
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You cannot edit this post.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You cannot edit this post.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		$attached = Schema::post_flexible_fields( $post_id );
 		$fallback = false;
@@ -309,14 +309,14 @@ class Ajax {
 		if ( ! $parsed['ok'] ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'The layout JSON is not valid.', 'flexible-layout-importer-for-acf' ),
+					'message' => __( 'The layout JSON is not valid.', 'flexible-content-layout-importer-for-acf' ),
 					'errors'  => $parsed['errors'],
 				)
 			);
 		}
 		$fc = Schema::get_flexible_field( $this->text( 'fc_key' ) );
 		if ( ! $fc ) {
-			wp_send_json_error( array( 'message' => __( 'Select a Flexible Content field.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Select a Flexible Content field.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		foreach ( Schema::all_flexible_fields() as $f ) {
 			if ( $f['key'] === $fc['key'] ) {
@@ -363,14 +363,14 @@ class Ajax {
 		if ( ! $parsed['sections'] ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'The JSON is not valid.', 'flexible-layout-importer-for-acf' ),
+					'message' => __( 'The JSON is not valid.', 'flexible-content-layout-importer-for-acf' ),
 					'errors'  => $parsed['errors'],
 				)
 			);
 		}
 		$fc = Schema::get_flexible_field( $this->text( 'fc_key' ) );
 		if ( ! $fc ) {
-			wp_send_json_error( array( 'message' => __( 'Select a Flexible Content field.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Select a Flexible Content field.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		wp_send_json_success(
 			array(
@@ -390,7 +390,7 @@ class Ajax {
 		$mode     = 'fill-empty' === $this->text( 'mode' ) ? 'fill-empty' : 'overwrite';
 		$dry      = '1' === $this->text( 'dry_run' );
 		if ( ! $ids ) {
-			wp_send_json_error( array( 'message' => __( 'Select at least one post.', 'flexible-layout-importer-for-acf' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Select at least one post.', 'flexible-content-layout-importer-for-acf' ) ) );
 		}
 		wp_send_json_success(
 			array(
@@ -419,7 +419,7 @@ class Ajax {
 				$results[] = array(
 					'post_id' => $id,
 					'post'    => get_the_title( $id ) . ' (#' . $id . ')',
-					'errors'  => array( __( 'Flexible Content field not found on this post.', 'flexible-layout-importer-for-acf' ) ),
+					'errors'  => array( __( 'Flexible Content field not found on this post.', 'flexible-content-layout-importer-for-acf' ) ),
 					'applied' => false,
 				);
 				continue;
@@ -445,13 +445,13 @@ class Ajax {
 	public function download_sample() {
 		check_admin_referer( 'acfsi_download' );
 		if ( ! current_user_can( Plugin::data_cap() ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'flexible-layout-importer-for-acf' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'flexible-content-layout-importer-for-acf' ), 403 );
 		}
 		$fc     = Schema::get_flexible_field( isset( $_GET['fc_key'] ) ? sanitize_text_field( wp_unslash( $_GET['fc_key'] ) ) : '' );
 		$layout = isset( $_GET['layout'] ) ? sanitize_text_field( wp_unslash( $_GET['layout'] ) ) : '';
 		$data   = $fc ? Tools::sample( $fc, $layout ) : null;
 		if ( ! $data ) {
-			wp_die( esc_html__( 'Layout not found.', 'flexible-layout-importer-for-acf' ), 404 );
+			wp_die( esc_html__( 'Layout not found.', 'flexible-content-layout-importer-for-acf' ), 404 );
 		}
 		$this->send_json_file( $data, 'sample-' . ( $layout ? $layout : $fc['name'] ) . '.json' );
 	}
@@ -460,13 +460,13 @@ class Ajax {
 	public function download_layout() {
 		check_admin_referer( 'acfsi_download' );
 		if ( ! current_user_can( Plugin::admin_cap() ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'flexible-layout-importer-for-acf' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'flexible-content-layout-importer-for-acf' ), 403 );
 		}
 		$fc     = Schema::get_flexible_field( isset( $_GET['fc_key'] ) ? sanitize_text_field( wp_unslash( $_GET['fc_key'] ) ) : '' );
 		$layout = isset( $_GET['layout'] ) ? sanitize_text_field( wp_unslash( $_GET['layout'] ) ) : '';
 		$data   = $fc ? Layout_Importer::export_layout( $fc, $layout ) : null;
 		if ( ! $data ) {
-			wp_die( esc_html__( 'Layout not found.', 'flexible-layout-importer-for-acf' ), 404 );
+			wp_die( esc_html__( 'Layout not found.', 'flexible-content-layout-importer-for-acf' ), 404 );
 		}
 		$this->send_json_file( $data, 'layout-' . $layout . '.json' );
 	}

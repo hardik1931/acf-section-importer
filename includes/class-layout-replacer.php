@@ -41,21 +41,21 @@ class Layout_Replacer {
 			'history' => array(),
 		);
 		if ( ! Layout_Scanner::scannable( $post ) ) {
-			$res['message'] = __( 'Post not found, or its status/type is not scanned.', 'flexible-layout-importer-for-acf' );
+			$res['message'] = __( 'Post not found, or its status/type is not scanned.', 'flexible-content-layout-importer-for-acf' );
 			return $res;
 		}
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
-			$res['message'] = __( 'You are not allowed to edit this post.', 'flexible-layout-importer-for-acf' );
+			$res['message'] = __( 'You are not allowed to edit this post.', 'flexible-content-layout-importer-for-acf' );
 			return $res;
 		}
 
 		$plan = Layout_Scanner::changes( $post->ID, $targets, $find, $replace, $match_case );
 		if ( ! $plan['changes'] ) {
-			$res['message'] = __( 'Nothing matches any more.', 'flexible-layout-importer-for-acf' );
+			$res['message'] = __( 'Nothing matches any more.', 'flexible-content-layout-importer-for-acf' );
 			return $res;
 		}
 		if ( '' !== $fingerprint && ! hash_equals( $fingerprint, Layout_Scanner::fingerprint( $plan['changes'] ) ) ) {
-			$res['message'] = __( 'This post changed since the dry run. Run the dry run again to review it.', 'flexible-layout-importer-for-acf' );
+			$res['message'] = __( 'This post changed since the dry run. Run the dry run again to review it.', 'flexible-content-layout-importer-for-acf' );
 			return $res;
 		}
 
@@ -141,7 +141,7 @@ class Layout_Replacer {
 
 		$res['status'] = 'updated';
 		/* translators: %d: number of fields */
-		$res['message'] = sprintf( _n( '%d field updated.', '%d fields updated.', $res['fields'], 'flexible-layout-importer-for-acf' ), $res['fields'] );
+		$res['message'] = sprintf( _n( '%d field updated.', '%d fields updated.', $res['fields'], 'flexible-content-layout-importer-for-acf' ), $res['fields'] );
 
 		/**
 		 * Fires after Find & Replace changed a post.

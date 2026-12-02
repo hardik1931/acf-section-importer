@@ -46,8 +46,8 @@ class Admin {
 		$admin = Plugin::admin_cap();
 
 		$this->hooks[] = add_menu_page(
-			__( 'Layout Importer', 'flexible-layout-importer-for-acf' ),
-			__( 'Layout Importer', 'flexible-layout-importer-for-acf' ),
+			__( 'Layout Importer', 'flexible-content-layout-importer-for-acf' ),
+			__( 'Layout Importer', 'flexible-content-layout-importer-for-acf' ),
 			$data,
 			self::SLUG,
 			array( $this, 'page_import' ),
@@ -55,17 +55,17 @@ class Admin {
 			81
 		);
 		$pages = array(
-			array( self::SLUG, __( 'Import Data', 'flexible-layout-importer-for-acf' ), $data, 'page_import' ),
-			array( self::SLUG . '-layout', __( 'Import Layout', 'flexible-layout-importer-for-acf' ), $admin, 'page_layout' ),
-			array( self::SLUG . '-bulk', __( 'Bulk Apply', 'flexible-layout-importer-for-acf' ), $data, 'page_bulk' ),
-			array( self::SLUG . '-tools', __( 'Tools', 'flexible-layout-importer-for-acf' ), $data, 'page_tools' ),
-			array( self::SLUG . '-usage', __( 'Layout Usage', 'flexible-layout-importer-for-acf' ), $data, 'page_usage' ),
-			array( self::SLUG . '-replace', __( 'Find & Replace', 'flexible-layout-importer-for-acf' ), $data, 'page_replace' ),
-			array( self::SLUG . '-history', __( 'Import History', 'flexible-layout-importer-for-acf' ), $data, 'page_history' ),
-			array( self::SLUG . '-settings', __( 'Settings', 'flexible-layout-importer-for-acf' ), $admin, 'page_settings' ),
+			array( self::SLUG, __( 'Import Data', 'flexible-content-layout-importer-for-acf' ), $data, 'page_import' ),
+			array( self::SLUG . '-layout', __( 'Import Layout', 'flexible-content-layout-importer-for-acf' ), $admin, 'page_layout' ),
+			array( self::SLUG . '-bulk', __( 'Bulk Apply', 'flexible-content-layout-importer-for-acf' ), $data, 'page_bulk' ),
+			array( self::SLUG . '-tools', __( 'Tools', 'flexible-content-layout-importer-for-acf' ), $data, 'page_tools' ),
+			array( self::SLUG . '-usage', __( 'Layout Usage', 'flexible-content-layout-importer-for-acf' ), $data, 'page_usage' ),
+			array( self::SLUG . '-replace', __( 'Find & Replace', 'flexible-content-layout-importer-for-acf' ), $data, 'page_replace' ),
+			array( self::SLUG . '-history', __( 'Import History', 'flexible-content-layout-importer-for-acf' ), $data, 'page_history' ),
+			array( self::SLUG . '-settings', __( 'Settings', 'flexible-content-layout-importer-for-acf' ), $admin, 'page_settings' ),
 		);
 		foreach ( $pages as $p ) {
-			$hook          = add_submenu_page( self::SLUG, $p[1] . ' ‹ ' . __( 'Layout Importer', 'flexible-layout-importer-for-acf' ), $p[1], $p[2], $p[0], array( $this, $p[3] ) );
+			$hook          = add_submenu_page( self::SLUG, $p[1] . ' ‹ ' . __( 'Layout Importer', 'flexible-content-layout-importer-for-acf' ), $p[1], $p[2], $p[0], array( $this, $p[3] ) );
 			$this->hooks[] = $hook;
 			if ( in_array( $p[3], array( 'page_usage', 'page_replace' ), true ) ) {
 				$this->tool_hooks[] = $hook;
@@ -120,7 +120,7 @@ class Admin {
 	 * @return array
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Import', 'flexible-layout-importer-for-acf' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Import', 'flexible-content-layout-importer-for-acf' ) . '</a>' );
 		return $links;
 	}
 
@@ -142,32 +142,32 @@ class Admin {
 
 	/** Import Data wizard. */
 	public function page_import() {
-		$this->render( 'import', __( 'Import Data', 'flexible-layout-importer-for-acf' ), __( 'Fill content from a data JSON file into the Flexible Content sections of a page or post.', 'flexible-layout-importer-for-acf' ) );
+		$this->render( 'import', __( 'Import Data', 'flexible-content-layout-importer-for-acf' ), __( 'Fill content from a data JSON file into the Flexible Content sections of a page or post.', 'flexible-content-layout-importer-for-acf' ) );
 	}
 
 	/** Import Layout. */
 	public function page_layout() {
-		$this->render( 'layout', __( 'Import Layout', 'flexible-layout-importer-for-acf' ), __( 'Add layout definitions (fields) from a layout JSON to a Flexible Content field. Duplicates are detected and every change is shown before saving.', 'flexible-layout-importer-for-acf' ) );
+		$this->render( 'layout', __( 'Import Layout', 'flexible-content-layout-importer-for-acf' ), __( 'Add layout definitions (fields) from a layout JSON to a Flexible Content field. Duplicates are detected and every change is shown before saving.', 'flexible-content-layout-importer-for-acf' ) );
 	}
 
 	/** Bulk Apply. */
 	public function page_bulk() {
-		$this->render( 'bulk', __( 'Bulk Apply', 'flexible-layout-importer-for-acf' ), __( 'Import the same data JSON into many pages at once. Sections are matched automatically by layout.', 'flexible-layout-importer-for-acf' ) );
+		$this->render( 'bulk', __( 'Bulk Apply', 'flexible-content-layout-importer-for-acf' ), __( 'Import the same data JSON into many pages at once. Sections are matched automatically by layout.', 'flexible-content-layout-importer-for-acf' ) );
 	}
 
 	/** Tools. */
 	public function page_tools() {
-		$this->render( 'tools', __( 'Tools', 'flexible-layout-importer-for-acf' ), __( 'Generate sample JSON from your real field groups, validate JSON against a layout and export layout definitions.', 'flexible-layout-importer-for-acf' ) );
+		$this->render( 'tools', __( 'Tools', 'flexible-content-layout-importer-for-acf' ), __( 'Generate sample JSON from your real field groups, validate JSON against a layout and export layout definitions.', 'flexible-content-layout-importer-for-acf' ) );
 	}
 
 	/** Layout Usage. */
 	public function page_usage() {
-		$this->render( 'usage', __( 'Layout Usage', 'flexible-layout-importer-for-acf' ), __( 'Find every page, post and custom post type item that uses a layout, with its position on the page.', 'flexible-layout-importer-for-acf' ) );
+		$this->render( 'usage', __( 'Layout Usage', 'flexible-content-layout-importer-for-acf' ), __( 'Find every page, post and custom post type item that uses a layout, with its position on the page.', 'flexible-content-layout-importer-for-acf' ) );
 	}
 
 	/** Find & Replace. */
 	public function page_replace() {
-		$this->render( 'replace', __( 'Find & Replace', 'flexible-layout-importer-for-acf' ), __( 'Replace text inside the fields of chosen layouts across the site. A dry run always comes first, and every change can be reverted from History.', 'flexible-layout-importer-for-acf' ) );
+		$this->render( 'replace', __( 'Find & Replace', 'flexible-content-layout-importer-for-acf' ), __( 'Replace text inside the fields of chosen layouts across the site. A dry run always comes first, and every change can be reverted from History.', 'flexible-content-layout-importer-for-acf' ) );
 	}
 
 	/** History. */
@@ -199,8 +199,8 @@ class Admin {
 		$list = History::query( $paged, $per, $type, $object_ids );
 		$this->render(
 			'history',
-			__( 'Import History', 'flexible-layout-importer-for-acf' ),
-			__( 'Every import is backed up. Revert restores the field exactly as it was before that import.', 'flexible-layout-importer-for-acf' ),
+			__( 'Import History', 'flexible-content-layout-importer-for-acf' ),
+			__( 'Every import is backed up. Revert restores the field exactly as it was before that import.', 'flexible-content-layout-importer-for-acf' ),
 			array(
 				'items'     => $list['items'],
 				'total'     => $list['total'],
@@ -214,7 +214,7 @@ class Admin {
 
 	/** Settings. */
 	public function page_settings() {
-		$this->render( 'settings', __( 'Settings', 'flexible-layout-importer-for-acf' ), '' );
+		$this->render( 'settings', __( 'Settings', 'flexible-content-layout-importer-for-acf' ), '' );
 	}
 
 	/**
