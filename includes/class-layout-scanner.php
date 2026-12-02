@@ -221,7 +221,7 @@ class Layout_Scanner {
 	 * @param string $fc_name FC field name.
 	 * @param int    $index   Row index (0-based).
 	 * @param array  $meta    All post meta (get_post_meta( $id )), to avoid repeated reads.
-	 * @return array[] { meta_key, field (array), sub (string, e.g. "items_0_title"), value }
+	 * @return array[] { store_key, field (array), sub (string, e.g. "items_0_title"), value }
 	 */
 	public static function row_text_fields( $post_id, $fc_name, $index, array $meta ) {
 		$prefix = $fc_name . '_' . (int) $index . '_';
@@ -247,7 +247,7 @@ class Layout_Scanner {
 				continue;
 			}
 			$out[] = array(
-				'meta_key' => $key,
+				'store_key' => $key,
 				'field'    => $field,
 				'sub'      => substr( $key, strlen( $prefix ) ),
 				'value'    => $value,
@@ -300,7 +300,7 @@ class Layout_Scanner {
 	 * @param string $replace    New value.
 	 * @param bool   $match_case Exact case.
 	 * @return array { changes[], skipped[] }
-	 *   change: { fc_key, fc_name, fc_label, layout, label, position, meta_key, part, field_label, field_name, type, before, after, count }
+	 *   change: { fc_key, fc_name, fc_label, layout, label, position, store_key, part, field_label, field_name, type, before, after, count }
 	 */
 	public static function changes( $post_id, array $targets, $find, $replace, $match_case ) {
 		$changes = array();
@@ -327,7 +327,7 @@ class Layout_Scanner {
 						'layout'      => $occ['layout'],
 						'label'       => $occ['label'],
 						'position'    => $occ['position'],
-						'meta_key'    => $tf['meta_key'],
+						'store_key'    => $tf['store_key'],
 						'part'        => (string) $part,
 						'field_label' => $tf['field']['label'] . ( '' !== $part ? ' › ' . $part : '' ),
 						'field_name'  => $tf['sub'] . ( '' !== $part ? '.' . $part : '' ),
@@ -381,7 +381,7 @@ class Layout_Scanner {
 	public static function fingerprint( array $changes ) {
 		$parts = array();
 		foreach ( $changes as $c ) {
-			$parts[] = $c['meta_key'] . '.' . $c['part'] . '=' . md5( $c['before'] ) . '>' . md5( $c['after'] );
+			$parts[] = $c['store_key'] . '.' . $c['part'] . '=' . md5( $c['before'] ) . '>' . md5( $c['after'] );
 		}
 		sort( $parts );
 		return md5( implode( "\n", $parts ) );

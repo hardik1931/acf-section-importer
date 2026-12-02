@@ -75,13 +75,13 @@ class Layout_Replacer {
 			$writes = array();
 			foreach ( $changes as $c ) {
 				if ( '' === $c['part'] ) {
-					$writes[ $c['meta_key'] ] = $c['after'];
+					$writes[ $c['store_key'] ] = $c['after'];
 					continue;
 				}
-				if ( ! isset( $writes[ $c['meta_key'] ] ) ) {
-					$writes[ $c['meta_key'] ] = get_post_meta( $post->ID, $c['meta_key'], true );
+				if ( ! isset( $writes[ $c['store_key'] ] ) ) {
+					$writes[ $c['store_key'] ] = get_post_meta( $post->ID, $c['store_key'], true );
 				}
-				$writes[ $c['meta_key'] ][ $c['part'] ] = $c['after'];
+				$writes[ $c['store_key'] ][ $c['part'] ] = $c['after'];
 			}
 			foreach ( $writes as $meta_key => $value ) {
 				update_post_meta( $post->ID, $meta_key, wp_slash( $value ) );
