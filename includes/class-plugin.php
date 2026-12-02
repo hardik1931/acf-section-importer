@@ -78,8 +78,8 @@ final class Plugin {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
-		echo '<div class="notice notice-error"><p><strong>' . esc_html__( 'FlexiFill for ACF', 'flexifill-for-acf' ) . ':</strong> '
-			. esc_html__( 'requires Advanced Custom Fields PRO (Flexible Content and Repeater fields). Please install and activate ACF PRO.', 'flexifill-for-acf' )
+		echo '<div class="notice notice-error"><p><strong>' . esc_html__( 'Flexible Layout Importer for ACF', 'flexible-layout-importer-for-acf' ) . ':</strong> '
+			. esc_html__( 'requires Advanced Custom Fields PRO (Flexible Content and Repeater fields). Please install and activate ACF PRO.', 'flexible-layout-importer-for-acf' )
 			. '</p></div>';
 	}
 

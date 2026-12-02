@@ -1,4 +1,4 @@
-=== FlexiFill for ACF ===
+=== Flexible Layout Importer for ACF ===
 Contributors: hardik2104
 Tags: acf, flexible content, import, json, layouts
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Import JSON content into ACF Flexible Content rows and add layout definitions, w
 
 == Description ==
 
-FlexiFill for ACF fills ACF **Flexible Content** sections from a JSON file instead of copy-pasting content field by field. It can also import new **layout definitions** into a Flexible Content field, with duplicate checks and a full change preview.
+Flexible Layout Importer for ACF fills ACF **Flexible Content** sections from a JSON file instead of copy-pasting content field by field. It can also import new **layout definitions** into a Flexible Content field, with duplicate checks and a full change preview.
 
 Requires ACF PRO (Flexible Content + Repeater) or Secure Custom Fields.
 
@@ -41,7 +41,7 @@ Full documentation and JSON format examples: [GitHub repository](https://github.
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin through the **Plugins** screen.
 3. Make sure ACF PRO or Secure Custom Fields is active.
-4. Open the new **Section Importer** menu.
+4. Open the new **Layout Importer** menu.
 
 == Frequently Asked Questions ==
 

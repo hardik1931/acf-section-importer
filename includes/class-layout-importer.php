@@ -66,18 +66,18 @@ class Layout_Importer {
 		);
 		$json = trim( (string) $json );
 		if ( '' === $json ) {
-			$out['errors'][] = __( 'No JSON provided. Upload a .json file or paste JSON.', 'flexifill-for-acf' );
+			$out['errors'][] = __( 'No JSON provided. Upload a .json file or paste JSON.', 'flexible-layout-importer-for-acf' );
 			return $out;
 		}
 		$data = json_decode( $json, true );
 		if ( JSON_ERROR_NONE !== json_last_error() ) {
 			/* translators: %s: error */
-			$out['errors'][] = sprintf( __( 'Invalid JSON: %s', 'flexifill-for-acf' ), json_last_error_msg() );
+			$out['errors'][] = sprintf( __( 'Invalid JSON: %s', 'flexible-layout-importer-for-acf' ), json_last_error_msg() );
 			return $out;
 		}
 		$raw = self::extract_layouts( $data );
 		if ( null === $raw || ! $raw ) {
-			$out['errors'][] = __( 'Wrong format: no layouts found. Expected { "format": "acf-layout", "version": 1, "layouts": [ ... ] } or an ACF field group export.', 'flexifill-for-acf' );
+			$out['errors'][] = __( 'Wrong format: no layouts found. Expected { "format": "acf-layout", "version": 1, "layouts": [ ... ] } or an ACF field group export.', 'flexible-layout-importer-for-acf' );
 			return $out;
 		}
 
@@ -89,7 +89,7 @@ class Layout_Importer {
 			}
 			if ( isset( $names[ $norm['name'] ] ) ) {
 				/* translators: %s: layout name */
-				$out['errors'][] = sprintf( __( 'Layout name "%s" appears more than once in the JSON.', 'flexifill-for-acf' ), $norm['name'] );
+				$out['errors'][] = sprintf( __( 'Layout name "%s" appears more than once in the JSON.', 'flexible-layout-importer-for-acf' ), $norm['name'] );
 				continue;
 			}
 			$names[ $norm['name'] ] = true;
@@ -166,7 +166,7 @@ class Layout_Importer {
 	 */
 	private static function normalize_layout( $l, $where, &$errors, &$warnings ) {
 		if ( ! is_array( $l ) ) {
-			$errors[] = $where . ': ' . __( 'must be an object.', 'flexifill-for-acf' );
+			$errors[] = $where . ': ' . __( 'must be an object.', 'flexible-layout-importer-for-acf' );
 			return null;
 		}
 		$name = isset( $l['name'] ) ? self::clean_name( $l['name'] ) : '';
@@ -174,7 +174,7 @@ class Layout_Importer {
 			$name = self::clean_name( str_replace( '-', '_', sanitize_title( $l['label'] ) ) );
 		}
 		if ( '' === $name ) {
-			$errors[] = $where . ': ' . __( 'missing "name".', 'flexifill-for-acf' );
+			$errors[] = $where . ': ' . __( 'missing "name".', 'flexible-layout-importer-for-acf' );
 			return null;
 		}
 		$where .= ' "' . $name . '"';
@@ -186,7 +186,7 @@ class Layout_Importer {
 		}
 		$subs = isset( $l['sub_fields'] ) ? $l['sub_fields'] : ( isset( $l['fields'] ) ? $l['fields'] : array() );
 		if ( ! is_array( $subs ) ) {
-			$errors[] = $where . ': ' . __( '"sub_fields" must be an array.', 'flexifill-for-acf' );
+			$errors[] = $where . ': ' . __( '"sub_fields" must be an array.', 'flexible-layout-importer-for-acf' );
 			return null;
 		}
 		$display = isset( $l['display'] ) && in_array( $l['display'], array( 'block', 'table', 'row' ), true ) ? $l['display'] : 'block';
@@ -218,13 +218,13 @@ class Layout_Importer {
 		foreach ( $fields as $i => $f ) {
 			$ctx = $where . ' › field ' . ( $i + 1 );
 			if ( ! is_array( $f ) || empty( $f['type'] ) || ! is_string( $f['type'] ) ) {
-				$errors[] = $ctx . ': ' . __( 'missing "type".', 'flexifill-for-acf' );
+				$errors[] = $ctx . ': ' . __( 'missing "type".', 'flexible-layout-importer-for-acf' );
 				continue;
 			}
 			$type = sanitize_key( $f['type'] );
 			if ( ! acf_get_field_type( $type ) ) {
 				/* translators: %s: type */
-				$errors[] = $ctx . ': ' . sprintf( __( 'unknown field type "%s".', 'flexifill-for-acf' ), $type );
+				$errors[] = $ctx . ': ' . sprintf( __( 'unknown field type "%s".', 'flexible-layout-importer-for-acf' ), $type );
 				continue;
 			}
 			$holds = ! in_array( $type, array( 'tab', 'message', 'accordion' ), true );
@@ -233,19 +233,19 @@ class Layout_Importer {
 				$name = self::clean_name( str_replace( '-', '_', sanitize_title( $f['label'] ) ) );
 			}
 			if ( '' === $name && $holds ) {
-				$errors[] = $ctx . ': ' . __( 'missing "name".', 'flexifill-for-acf' );
+				$errors[] = $ctx . ': ' . __( 'missing "name".', 'flexible-layout-importer-for-acf' );
 				continue;
 			}
 			$ctx = $where . ' › ' . ( $name ? $name : $type );
 			if ( $name && isset( $names[ $name ] ) ) {
 				/* translators: %s: name */
-				$errors[] = $ctx . ': ' . sprintf( __( 'duplicate field name "%s" at the same level.', 'flexifill-for-acf' ), $name );
+				$errors[] = $ctx . ': ' . sprintf( __( 'duplicate field name "%s" at the same level.', 'flexible-layout-importer-for-acf' ), $name );
 				continue;
 			}
 			$key = isset( $f['key'] ) && is_string( $f['key'] ) && 0 === strpos( $f['key'], 'field_' ) ? self::clean_key( $f['key'] ) : '';
 			if ( $key && isset( $keys[ $key ] ) ) {
 				/* translators: %s: key */
-				$warnings[] = $ctx . ': ' . sprintf( __( 'duplicate key "%s" in the JSON — a new key will be generated.', 'flexifill-for-acf' ), $key );
+				$warnings[] = $ctx . ': ' . sprintf( __( 'duplicate key "%s" in the JSON — a new key will be generated.', 'flexible-layout-importer-for-acf' ), $key );
 				$key        = '';
 			}
 			$names[ $name ] = true;
@@ -291,7 +291,7 @@ class Layout_Importer {
 				$field['layouts'] = $layouts;
 			}
 			if ( 'clone' === $type ) {
-				$warnings[] = $ctx . ': ' . __( 'clone fields reference other fields by key — check the "clone" setting after import.', 'flexifill-for-acf' );
+				$warnings[] = $ctx . ': ' . __( 'clone fields reference other fields by key — check the "clone" setting after import.', 'flexible-layout-importer-for-acf' );
 			}
 			$out[] = $field;
 		}
@@ -393,8 +393,8 @@ class Layout_Importer {
 
 			if ( 'add' === $action && $existing ) {
 				/* translators: %s: layout */
-				$errors[]            = sprintf( __( 'Layout "%s" already exists — choose Update existing, Add as copy, or Skip.', 'flexifill-for-acf' ), $name );
-				$entry['warnings'][] = __( 'Layout already exists.', 'flexifill-for-acf' );
+				$errors[]            = sprintf( __( 'Layout "%s" already exists — choose Update existing, Add as copy, or Skip.', 'flexible-layout-importer-for-acf' ), $name );
+				$entry['warnings'][] = __( 'Layout already exists.', 'flexible-layout-importer-for-acf' );
 				$result[]            = $entry;
 				continue;
 			}
@@ -403,8 +403,8 @@ class Layout_Importer {
 				$new_name = isset( $d['new_name'] ) ? self::clean_name( $d['new_name'] ) : $entry['suggested_name'];
 				if ( '' === $new_name || isset( $taken_names[ $new_name ] ) ) {
 					/* translators: %s: name */
-					$errors[] = sprintf( __( 'Layout name "%s" is empty or already used — pick another name.', 'flexifill-for-acf' ), $new_name );
-					$entry['warnings'][] = __( 'New layout name is not available.', 'flexifill-for-acf' );
+					$errors[] = sprintf( __( 'Layout name "%s" is empty or already used — pick another name.', 'flexible-layout-importer-for-acf' ), $new_name );
+					$entry['warnings'][] = __( 'New layout name is not available.', 'flexible-layout-importer-for-acf' );
 					$result[]            = $entry;
 					continue;
 				}
@@ -522,7 +522,7 @@ class Layout_Importer {
 					'path'  => $path . ' › ' . ( $e['name'] ? $e['name'] : $e['type'] ),
 					'key'   => $e['key'],
 					'type'  => $e['type'],
-					'notes' => array( __( 'Not in JSON — kept unchanged', 'flexifill-for-acf' ) ),
+					'notes' => array( __( 'Not in JSON — kept unchanged', 'flexible-layout-importer-for-acf' ) ),
 				);
 			}
 		}
@@ -600,7 +600,7 @@ class Layout_Importer {
 
 		if ( $f['key'] && $f['key'] !== $e['key'] ) {
 			/* translators: 1: incoming key 2: existing key */
-			$notes[] = sprintf( __( 'Matched by name. JSON key %1$s ignored — existing key %2$s kept.', 'flexifill-for-acf' ), $f['key'], $e['key'] );
+			$notes[] = sprintf( __( 'Matched by name. JSON key %1$s ignored — existing key %2$s kept.', 'flexible-layout-importer-for-acf' ), $f['key'], $e['key'] );
 		}
 		if ( $f['key'] ) {
 			$this->key_map[ $f['key'] ] = $e['key'];
@@ -621,10 +621,10 @@ class Layout_Importer {
 		}
 		if ( isset( $changes['type'] ) ) {
 			/* translators: 1: old type 2: new type */
-			$warnings[] = sprintf( __( 'Type changes from "%1$s" to "%2$s" — content already saved in this field may not display correctly.', 'flexifill-for-acf' ), $e['type'], $f['type'] );
+			$warnings[] = sprintf( __( 'Type changes from "%1$s" to "%2$s" — content already saved in this field may not display correctly.', 'flexible-layout-importer-for-acf' ), $e['type'], $f['type'] );
 		}
 		if ( isset( $changes['name'] ) ) {
-			$warnings[] = __( 'Field name changes — content saved under the old name will no longer be shown.', 'flexifill-for-acf' );
+			$warnings[] = __( 'Field name changes — content saved under the old name will no longer be shown.', 'flexible-layout-importer-for-acf' );
 		}
 
 		$op = array(
@@ -776,7 +776,7 @@ class Layout_Importer {
 					$details[] = sprintf( '%s: %s → %s', $k, self::short( $c['old'] ), self::short( $c['new'] ) );
 				}
 				if ( ! $op['changes'] ) {
-					$details[] = __( 'Settings unchanged (changes below)', 'flexifill-for-acf' );
+					$details[] = __( 'Settings unchanged (changes below)', 'flexible-layout-importer-for-acf' );
 				}
 			}
 			$entry['items'][] = array(
@@ -828,7 +828,7 @@ class Layout_Importer {
 	 */
 	public function apply( array $layouts, array $decisions ) {
 		if ( empty( $this->fc['ID'] ) ) {
-			return new \WP_Error( 'acfsi_local', __( 'This Flexible Content field is registered in PHP or local JSON and is not stored in the database, so it cannot be edited here. In ACF → Field Groups, sync the group first.', 'flexifill-for-acf' ) );
+			return new \WP_Error( 'acfsi_local', __( 'This Flexible Content field is registered in PHP or local JSON and is not stored in the database, so it cannot be edited here. In ACF → Field Groups, sync the group first.', 'flexible-layout-importer-for-acf' ) );
 		}
 		$plan = $this->plan( $layouts, $decisions );
 		if ( ! $plan['ok'] ) {
@@ -1052,7 +1052,7 @@ class Layout_Importer {
 	 */
 	public static function revert( $backup ) {
 		if ( empty( $backup['fc']['ID'] ) ) {
-			return new \WP_Error( 'acfsi_backup', __( 'Backup is incomplete.', 'flexifill-for-acf' ) );
+			return new \WP_Error( 'acfsi_backup', __( 'Backup is incomplete.', 'flexible-layout-importer-for-acf' ) );
 		}
 		// Delete only the fields this import created (children first).
 		foreach ( array_reverse( (array) $backup['created'] ) as $c ) {
@@ -1069,7 +1069,7 @@ class Layout_Importer {
 		$self = new self( $backup['fc'] );
 		$self->touch_group( (int) $backup['fc']['ID'] );
 		/* translators: %s: field label */
-		return sprintf( __( 'Layouts of "%s" were restored. Fields added by the import were removed; updated fields got their old settings back.', 'flexifill-for-acf' ), $backup['fc']['label'] );
+		return sprintf( __( 'Layouts of "%s" were restored. Fields added by the import were removed; updated fields got their old settings back.', 'flexible-layout-importer-for-acf' ), $backup['fc']['label'] );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -1156,7 +1156,7 @@ class Layout_Importer {
 		} while ( $this->key_taken( $new ) );
 		$this->used[ $new ] = true;
 		/* translators: 1: old key 2: new key */
-		return array( $new, $candidate ? sprintf( __( 'Key %1$s already exists — will be saved as %2$s', 'flexifill-for-acf' ), $candidate, $new ) : null );
+		return array( $new, $candidate ? sprintf( __( 'Key %1$s already exists — will be saved as %2$s', 'flexible-layout-importer-for-acf' ), $candidate, $new ) : null );
 	}
 
 	/**

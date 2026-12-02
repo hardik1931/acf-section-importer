@@ -11,12 +11,12 @@
 defined( 'ABSPATH' ) || exit;
 
 $acfsi_tabs = array(
-	'import'   => array( 'acfsi', __( 'Import Data', 'flexifill-for-acf' ), \ACFSI\Plugin::data_cap() ),
-	'layout'   => array( 'acfsi-layout', __( 'Import Layout', 'flexifill-for-acf' ), \ACFSI\Plugin::admin_cap() ),
-	'bulk'     => array( 'acfsi-bulk', __( 'Bulk Apply', 'flexifill-for-acf' ), \ACFSI\Plugin::data_cap() ),
-	'tools'    => array( 'acfsi-tools', __( 'Tools', 'flexifill-for-acf' ), \ACFSI\Plugin::data_cap() ),
-	'history'  => array( 'acfsi-history', __( 'History', 'flexifill-for-acf' ), \ACFSI\Plugin::data_cap() ),
-	'settings' => array( 'acfsi-settings', __( 'Settings', 'flexifill-for-acf' ), \ACFSI\Plugin::admin_cap() ),
+	'import'   => array( 'acfsi', __( 'Import Data', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
+	'layout'   => array( 'acfsi-layout', __( 'Import Layout', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::admin_cap() ),
+	'bulk'     => array( 'acfsi-bulk', __( 'Bulk Apply', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
+	'tools'    => array( 'acfsi-tools', __( 'Tools', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
+	'history'  => array( 'acfsi-history', __( 'History', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::data_cap() ),
+	'settings' => array( 'acfsi-settings', __( 'Settings', 'flexible-layout-importer-for-acf' ), \ACFSI\Plugin::admin_cap() ),
 );
 ?>
 <div class="wrap acfsi-wrap">
@@ -30,7 +30,7 @@ $acfsi_tabs = array(
 				<?php endif; ?>
 			</div>
 		</div>
-		<nav class="acfsi-tabs" aria-label="<?php esc_attr_e( 'Section Importer navigation', 'flexifill-for-acf' ); ?>">
+		<nav class="acfsi-tabs" aria-label="<?php esc_attr_e( 'Layout Importer navigation', 'flexible-layout-importer-for-acf' ); ?>">
 			<?php foreach ( $acfsi_tabs as $acfsi_view => $acfsi_tab ) : ?>
 				<?php
 				if ( ! current_user_can( $acfsi_tab[2] ) ) {

@@ -1,4 +1,4 @@
-# FlexiFill for ACF
+# Flexible Layout Importer for ACF
 
 Fill ACF **Flexible Content** sections from a JSON file instead of copy-pasting content field by field — and import new **layout definitions** into a Flexible Content field with duplicate checks and a full change preview.
 
@@ -8,8 +8,8 @@ Requires **WordPress 5.8+**, **PHP 7.4+** and **ACF PRO** (Flexible Content + Re
 
 ## Install
 
-1. Upload `flexifill-for-acf.zip` in **Plugins → Add New → Upload Plugin**, then activate.
-2. A new **Section Importer** menu appears. If ACF PRO is missing, an admin notice tells you so.
+1. Upload `flexible-layout-importer-for-acf.zip` in **Plugins → Add New → Upload Plugin**, then activate.
+2. A new **Layout Importer** menu appears. If ACF PRO is missing, an admin notice tells you so.
 
 ## Screens
 
@@ -174,8 +174,8 @@ wp acf-importer revert 42 [--force] --user=1
 ## File structure
 
 ```
-flexifill-for-acf/
-├── flexifill-for-acf.php         Bootstrap, autoloader, activation
+flexible-layout-importer-for-acf/
+├── flexible-layout-importer-for-acf.php         Bootstrap, autoloader, activation
 ├── uninstall.php                 Optional data cleanup
 ├── includes/
 │   ├── class-plugin.php          Requirement check, service wiring, capabilities
