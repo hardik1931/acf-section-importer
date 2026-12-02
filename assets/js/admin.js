@@ -438,6 +438,12 @@
 					'JSON is valid — ' + plural( res.sections.length, 'section', 'sections' ) + ' found.',
 					res.sections.map( ( s, i ) => 'Section ' + ( i + 1 ) + ': ' + s.layout + ' (' + plural( s.fields.length, 'field', 'fields' ) + ')' )
 				);
+				if ( res.warnings && res.warnings.length ) {
+					const box = $( '[data-messages]', w.panel( 2 ) );
+					if ( box ) {
+						box.insertAdjacentHTML( 'beforeend', msgHtml( 'warning', plural( res.warnings.length, 'warning', 'warnings' ), res.warnings ) );
+					}
+				}
 			} catch ( err ) {
 				showError( panel, err );
 			} finally {
@@ -979,6 +985,9 @@
 					dry_run: dryBox.checked ? '1' : '0',
 				} );
 				renderResults( res.results, dryBox.checked );
+				if ( res.warnings && res.warnings.length ) {
+					showMsg( card, 'warning', plural( res.warnings.length, 'warning', 'warnings' ), res.warnings );
+				}
 			} catch ( err ) {
 				showError( card, err );
 			} finally {
@@ -1076,6 +1085,7 @@
 					const res = await api( 'validate', { json: json.get(), fc_key: $( '[data-fc-select="validate"]', app ).value } );
 					const allOk = res.results.every( ( r ) => r.ok );
 					out.innerHTML =
+						( res.warnings && res.warnings.length ? msgHtml( 'warning', plural( res.warnings.length, 'warning', 'warnings' ), res.warnings ) : '' ) +
 						( allOk ? msgHtml( 'success', 'Every section matches its layout exactly.' ) : '' ) +
 						'<div class="acfsi-table-wrap" style="margin-top:14px"><table class="acfsi-table"><thead><tr><th>Section</th><th>Layout</th><th>Result</th><th>Missing in JSON</th><th>Extra in JSON (will be skipped)</th></tr></thead><tbody>' +
 						res.results

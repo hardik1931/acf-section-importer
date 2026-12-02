@@ -372,7 +372,12 @@ class Ajax {
 		if ( ! $fc ) {
 			wp_send_json_error( array( 'message' => __( 'Select a Flexible Content field.', 'flexible-layout-importer-for-acf' ) ) );
 		}
-		wp_send_json_success( array( 'results' => Tools::validate( $parsed['sections'], $fc ) ) );
+		wp_send_json_success(
+			array(
+				'results'  => Tools::validate( $parsed['sections'], $fc ),
+				'warnings' => $parsed['warnings'],
+			)
+		);
 	}
 
 	/** Bulk apply the same JSON to many posts. */
@@ -387,7 +392,12 @@ class Ajax {
 		if ( ! $ids ) {
 			wp_send_json_error( array( 'message' => __( 'Select at least one post.', 'flexible-layout-importer-for-acf' ) ) );
 		}
-		wp_send_json_success( array( 'results' => self::bulk_run( $ids, $fc_name, $parsed['sections'], $append, $mode, $dry ) ) );
+		wp_send_json_success(
+			array(
+				'results'  => self::bulk_run( $ids, $fc_name, $parsed['sections'], $append, $mode, $dry ),
+				'warnings' => $parsed['warnings'],
+			)
+		);
 	}
 
 	/**
